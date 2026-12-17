@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Culturalmusings Vault demo</title>
+<meta name="claude:search" content="A demo of an encrypted file vault with API keys. A person sets a passphrase, saves notes or small files under a chosen site, and creates or revokes API keys. Data stays in this browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef2f1;--card:#fff;--ink:#14282b;--mute:#52686a;--line:#c3d1cf;--key:#0b6e69;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d20;--card:#172a2e;--ink:#e4efed;--mute:#9db5b4;--line:#2f484c;--key:#5cc9bd;--on:#08211f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d20;--card:#172a2e;--ink:#e4efed;--mute:#9db5b4;--line:#2f484c;--key:#5cc9bd;--on:#08211f}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1.25rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0}
+h1{margin:.5rem 0}h2{margin:0 0 .5rem;font-size:1.15rem}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.55rem;margin:.25rem 0;max-width:100%}
+input,textarea,select{width:100%}
+button{background:var(--key);color:var(--on);border:0;cursor:pointer}
+p.m{color:var(--mute)}li{margin:.4rem 0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}
+[hidden]{display:none}
+#msg{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--card)}li.on{outline:3px solid var(--key);border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Culturalmusings Vault</h1>
+<p class="m">A demo to try the idea. It stays in this browser, so don’t put real private files in it.</p>
+<section>
+<h2>How to use this vault</h2>
+<button id="play">Play voice guide</button> <button id="stop">Stop</button>
+<ol id="guide"><li><b>What this is.</b> A private vault for notes, small files, code links and demo API keys. Your saved items stay in this browser. The exception is running code, which sends it to an outside compiler service.</li><li><b>Choose how to enter.</b> Select Continue as guest to try it without an account. Guest items disappear when you leave. To keep items, enter a username and a passphrase of at least 8 characters, then select Sign in or create account.</li><li><b>Remember your passphrase.</b> It cannot be recovered or reset. A new username creates a new vault, so check your spelling.</li><li><b>Save something.</b> Under Save to the vault, pick a site. Type a note, or choose a file under 500 KB, then select Encrypt and save.</li><li><b>Read or delete.</b> Select Open to view a note, text file or image. Other files can be stored but not previewed or downloaded here. Delete removes an item immediately.</li><li><b>API keys.</b> Enter a name and select Create key. Copy it at once, because it is shown only once. Select Revoke to cancel it. These are practice keys and connect to nothing.</li><li><b>Code sources.</b> Paste an https repository address and select Add source. Open visits it. Public GitHub, GitLab and Bitbucket projects also offer a ZIP download.</li><li><b>Describe your software.</b> Pick a language, explain what you want, and select Create request and starter file. Paste the request into an AI assistant or give it to a developer.</li><li><b>Use your database.</b> Type SQL and select Run SQL. It is saved encrypted for signed-in users. Up to 100 rows are shown per result.</li><li><b>Write code in Notepad.</b> Name your file, for example main.c or app.py, and type the code. Save keeps it encrypted for signed-in users, and Download copies it to your device.</li><li><b>Run code.</b> Put any input in the Input for the program box, then select Run. This needs internet and sends your code and input to wandbox.org, so include nothing private. Compiler errors appear in the command prompt. HTML files show a preview. Use the database box for SQL. VBScript and batch files run only on Windows.</li><li><b>Use the command prompt.</b> Type help, dir, type, edit, run, del or cls, then press Enter. Add a file name after type, edit, run and del. It works only on your saved files, not on your computer.</li><li><b>Finish.</b> Select Lock vault. On a shared computer, remember that saved vaults stay in the browser until its site data is cleared.</li></ol>
+</section>
+<p id="msg" role="status"></p>
+<section id="lock">
+<h2 id="lt">Sign in</h2>
+<label>Username<input id="user" autocomplete="username"></label>
+<label>Passphrase (8 or more characters)<input id="pw" type="password"></label>
+<button id="go">Sign in or create account</button> <button id="guest">Continue as guest</button>
+<p class="m">A forgotten passphrase can’t be recovered.</p>
+</section>
+<div id="app" hidden>
+<section>
+<h2>Save to the vault</h2>
+<label>Site<select id="site"><option>index.culturalmusings.com<option>vistaraxr.culturalmusings.com<option>vistaraxrone.culturalmusings.com<option>recordingstudio.culturalmusings.com<option>creativestudio.culturalmusings.com<option>resolutionstudio.com</select></label>
+<label>Note<textarea id="note" rows="3"></textarea></label>
+<label>Or a file under 500 KB<input id="file" type="file"></label>
+<button id="save">Encrypt and save</button>
+<ul id="items"></ul>
+<div id="view"></div>
+</section>
+<section>
+<h2>API keys</h2>
+<label>Key name<input id="kn" placeholder="My test app"></label>
+<button id="mk">Create key</button>
+<pre id="new"></pre>
+<ul id="keys"></ul>
+</section>
+<section>
+<h2>Code sources</h2>
+<label>Repository address<input id="repo" type="url" placeholder="https://gitlab.com/name/project"></label>
+<button id="addrepo">Add source</button>
+<ul id="repos"></ul>
+<p class="m">Works with any https address. ZIP download is offered for public GitHub, GitLab and Bitbucket projects.</p>
+</section>
+<section>
+<h2>Describe your software</h2>
+<label>Language<select id="lang"></select></label>
+<label>What should it do?<textarea id="want" rows="4"></textarea></label>
+<button id="brief">Create request and starter file</button>
+<pre id="out2"></pre><div id="dl"></div>
+</section>
+<section>
+<h2>My encrypted database</h2>
+<p class="m">SQLite running in your browser. Needs internet the first time. PL/SQL won’t run here.</p>
+<textarea id="sql" rows="5">CREATE TABLE IF NOT EXISTS notes(id INTEGER PRIMARY KEY, title TEXT);
+INSERT INTO notes(title) VALUES('My first row');
+SELECT * FROM notes;</textarea>
+<button id="runsql">Run SQL</button>
+<div id="result" style="overflow-x:auto"></div>
+</section>
+<section>
+<h2>Notepad and compiler</h2>
+<p class="m">Running sends your code to wandbox.org, a public service. Don’t include passwords or private data. VBScript and batch files can be saved here but run only on Windows.</p>
+<label>File name<input id="fname" value="main.c"></label>
+<label>Code<textarea id="code" rows="10" spellcheck="false" style="font-family:monospace">#include <stdio.h>
+int main(void){ printf("Hello\n"); return 0; }</textarea></label>
+<label>Input for the program<textarea id="stdin" rows="2"></textarea></label>
+<button id="fsave">Save</button> <button id="frun">Run</button> <button id="fdown">Download</button>
+</section>
+<section>
+<h2>Command prompt</h2>
+<p class="m">Works on your saved files here, not on your computer. Type help.</p>
+<pre id="term" style="max-height:16rem;overflow:auto" aria-live="polite"></pre>
+<input id="cmd" placeholder="help" aria-label="Command">
+<iframe id="web" sandbox="allow-scripts" hidden style="width:100%;height:16rem;background:#fff"></iframe>
+</section>
+<button id="out">Lock vault</button>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script>
+const $=i=>document.getElementById(i),E=new TextEncoder(),D=new TextDecoder(),NAME='cm-vault';
+const b64=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let db=null,key=null,stored=true,guest=false,store=NAME;
+const say=t=>$('msg').textContent=t;
+function persist(){if(guest)return true;try{localStorage.setItem(store,JSON.stringify(db));return true}catch(e){say('Couldn’t save in this browser. This change lasts only until you close the page.');return false}}
+async function enc(t){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,E.encode(t)))}}
+const dec=async o=>D.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.d)));
+$('go').onclick=async()=>{
+const p=$('pw').value;if(p.length<8)return say('Use at least 8 characters.');
+const user=$('user').value.trim().toLowerCase();if(!user)return say('Enter a username, or continue as guest.');
+store=NAME+':'+user;db=null;
+try{db=JSON.parse(localStorage.getItem(store))}catch(e){stored=false}
+const salt=db?un(db.salt):crypto.getRandomValues(new Uint8Array(16));
+const base=await crypto.subtle.importKey('raw',E.encode(p),'PBKDF2',false,['deriveKey']);
+key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+if(db){try{await dec(db.check)}catch(e){key=null;return say('Wrong passphrase. Try again.')}}
+else{db={salt:b64(salt),check:await enc('ok'),items:[],keys:[]};persist()}
+$('pw').value='';say('');repos();$('lock').hidden=true;$('app').hidden=false;draw()};
+function row(list,text,buttons){const li=document.createElement('li');li.textContent=text+' ';buttons.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;li.append(b,' ')});$(list).append(li)}
+async function draw(){
+$('items').textContent='';$('keys').textContent='';
+for(const [i,it] of db.items.entries()){const m=JSON.parse(await dec(it.meta));
+row('items',m.name+' ('+m.site+')',[['Open',()=>open(it,m)],['Delete',()=>{db.items.splice(i,1);persist();$('view').textContent='';draw()}]])}
+if(!db.items.length)row('items','Nothing saved yet.',[]);
+db.keys.forEach(k=>row('keys',k.name+' (ends '+k.end+')'+(k.off?', revoked':''),k.off?[]:[['Revoke',()=>{k.off=true;$('new').textContent='';persist();draw()}]]))}
+async function open(it,m){const t=await dec(it.body),v=$('view');v.textContent='';let el;
+if(m.type==='note'){el=document.createElement('pre');el.textContent=t}
+else if(m.type.startsWith('image/')){el=document.createElement('img');el.src=t;el.alt=m.name}
+else if(m.type.startsWith('text/')){el=document.createElement('pre');el.textContent=D.decode(un(t.split(',')[1]||''))}
+else{el=document.createElement('p');el.textContent='Decrypted. This demo previews only text and images.'}
+v.append(el)}
+$('save').onclick=async()=>{
+const f=$('file').files[0],n=$('note').value.trim();
+if(!f&&!n)return say('Write a note or choose a file.');
+if(f&&f.size>500000)return say('That file is over 500 KB.');
+const add=async(name,type,body)=>db.items.push({meta:await enc(JSON.stringify({name,type,site:$('site').value})),body:await enc(body)});
+say('');
+if(n)await add(n.slice(0,30),'note',n);
+if(f){const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});await add(f.name,f.type||'file',url)}
+persist();$('note').value='';$('file').value='';draw()};
+$('mk').onclick=async()=>{
+const k='cm_demo_'+b64(crypto.getRandomValues(new Uint8Array(24))).replace(/\W/g,'');
+db.keys.push({name:$('kn').value.trim()||'Unnamed key',end:k.slice(-4),hash:b64(await crypto.subtle.digest('SHA-256',E.encode(k)))});
+persist();$('new').textContent='Copy it now, it is shown only once:\n'+k;$('kn').value='';draw()};
+$('out').onclick=()=>location.reload();
+
+function link(li,text,href){const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';li.append(' ',a)}
+function repos(){const list=$('repos');list.textContent='';(db.repos||[]).forEach((r,i)=>{const u=new URL(r),p=u.pathname.replace(/^\/|\/$|\.git$/g,''),li=document.createElement('li');
+li.textContent=u.hostname+' / '+p;link(li,'Open',r);
+const base=u.origin+'/'+p;let z='';
+if(u.hostname==='github.com')z=base+'/archive/HEAD.zip';
+if(u.hostname==='gitlab.com')z=base+'/-/archive/HEAD/source.zip';
+if(u.hostname==='bitbucket.org')z=base+'/get/HEAD.zip';
+if(z)link(li,'Download ZIP',z);
+const b=document.createElement('button');b.textContent='Remove';b.onclick=()=>{db.repos.splice(i,1);persist();repos()};li.append(' ',b);list.append(li)})}
+$('addrepo').onclick=()=>{let u;try{u=new URL($('repo').value.trim())}catch(e){return say('Enter a full address starting with https://')}
+if(u.protocol!=='https:'||u.username||u.password)return say('Use an https address without a username or password.');
+(db.repos=db.repos||[]).push(u.origin+u.pathname);persist();$('repo').value='';say('Source added.');repos()};
+
+$('guest').onclick=async()=>{guest=true;key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);db={items:[],keys:[]};
+say('Guest mode: nothing is saved.');$('lock').hidden=true;$('app').hidden=false;draw();repos()};
+let run=0;
+function quiet(){run++;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('#guide li').forEach(l=>l.classList.remove('on'))}
+$('stop').onclick=quiet;
+$('play').onclick=()=>{if(!window.speechSynthesis)return say('This browser cannot read aloud. Please scroll and read the guide.');
+quiet();const id=run,all=[...document.querySelectorAll('#guide li')];
+const next=i=>{if(id!==run)return;all.forEach(l=>l.classList.remove('on'));const li=all[i];if(!li)return;li.classList.add('on');
+li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const u=new SpeechSynthesisUtterance(li.textContent);u.lang='en-IN';u.onend=()=>next(i+1);speechSynthesis.speak(u)};next(0)};
+
+const L={'C':['main.c','int main(void){return 0;}'],'C++':['main.cpp','int main(){return 0;}'],'C#':['Program.cs','System.Console.WriteLine("Start");'],'Python':['main.py','print("Start")'],'Java':['Main.java','public class Main{public static void main(String[] a){}}'],'JavaScript':['app.js','console.log("Start");'],'HTML':['page.html','<!doctype html><title>Start</title>'],'SQL':['query.sql','SELECT 1;'],'PL/SQL (Oracle)':['block.sql','BEGIN NULL; END;\n/'],'Unix / Linux shell':['script.sh','#!/bin/sh\necho Start'],'Other':['request.txt','']};
+Object.keys(L).forEach(n=>$('lang').add(new Option(n)));
+$('brief').onclick=()=>{const w=$('want').value.trim(),n=$('lang').value;if(!w)return say('Describe what you want first.');
+const text='Write a complete program in '+n+'.\nRequirements: '+w+'\nInclude the code, how to run it, and tests.';
+$('out2').textContent=text;$('note').value=text;$('dl').textContent='';
+const a=document.createElement('a');a.textContent='Download starter '+L[n][0];a.download=L[n][0];a.href=URL.createObjectURL(new Blob([L[n][1]]));$('dl').append(a);
+say('Request copied into the note box. Select Encrypt and save to keep it.')};
+let sqldb=null;
+$('runsql').onclick=async()=>{const out=$('result');out.textContent='';
+try{if(!sqldb){if(!window.initSqlJs)return say('The database engine did not load. Check your internet connection.');
+const S=await initSqlJs({locateFile:f=>'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f});
+sqldb=db.sql?new S.Database(un(await dec(db.sql))):new S.Database()}
+const res=sqldb.exec($('sql').value);
+for(const r of res){const t=document.createElement('table');t.border=1;[r.columns,...r.values.slice(0,100)].forEach(row=>{const tr=t.insertRow();row.forEach(c=>tr.insertCell().textContent=c)});out.append(t)}
+say('SQL ran.')}catch(e){say('SQL error: '+e.message)}
+if(sqldb){db.sql=await enc(b64(sqldb.export()));persist()}};
+
+const T=t=>{$('term').textContent+=t+'\n';$('term').scrollTop=$('term').scrollHeight};
+const X={c:'C',cpp:'C++',cs:'C#',java:'Java',py:'Python',js:'JavaScript',sh:'Bash script'};
+const files=async()=>db.files?JSON.parse(await dec(db.files)):{};
+const put=async f=>{db.files=await enc(JSON.stringify(f));return persist()};
+let okSend=false,compilers=null;
+async function exec(name,code){const ext=name.split('.').pop().toLowerCase();
+if(ext==='html'){$('web').hidden=false;$('web').srcdoc=code;return T('Preview shown below.')}
+if(ext==='vbs'||ext==='bat'||ext==='cmd')return T('This cannot run in a browser. Download it and run it on Windows'+(ext==='vbs'?' with: cscript '+name:'.'));
+if(ext==='sql')return T('Use the database box for SQL.');
+if(!X[ext])return T('No compiler set up for .'+ext);
+if(!okSend){if(!confirm('Send this code to wandbox.org to run it?'))return T('Cancelled.');okSend=true}
+T('Running '+name+' ...');
+try{if(!compilers){const l=await fetch('https://wandbox.org/api/list.json');if(!l.ok)throw Error('HTTP '+l.status);compilers=await l.json()}
+const c=compilers.find(c=>c.language===X[ext]);if(!c)return T('The service has no '+X[ext]+' compiler right now.');
+const r=await fetch('https://wandbox.org/api/compile.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({compiler:c.name,code,stdin:$('stdin').value})});
+if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();
+T([j.compiler_message,j.program_output,j.program_error].filter(Boolean).join('\n')||'(no output)');
+T(j.signal?'Stopped: '+j.signal:'Exit code: '+j.status)}catch(e){T('Could not reach the compiler service: '+e.message)}}
+function save(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('fsave').onclick=async()=>{const n=$('fname').value.trim();if(!n||/\s/.test(n))return say('Use a file name without spaces.');const f=await files();f[n]=$('code').value;if(await put(f))say(guest?'Kept until you leave.':'Saved '+n)};
+$('frun').onclick=()=>exec($('fname').value.trim(),$('code').value);
+$('fdown').onclick=()=>save($('fname').value.trim()||'file.txt',$('code').value);
+$('cmd').onkeydown=async e=>{if(e.key!=='Enter')return;const[c,n]=$('cmd').value.trim().split(/\s+/);$('cmd').value='';if(!c)return;T('> '+c+' '+(n||''));
+const f=await files(),has=Object.prototype.hasOwnProperty.call(f,n||'');
+if(c==='help')return T('dir, type <file>, edit <file>, run <file>, del <file>, cls');
+if(c==='dir')return T(Object.keys(f).join('\n')||'No files. Save one in Notepad.');
+if(c==='cls')return $('term').textContent='';
+if(!['type','edit','run','del'].includes(c))return T('Unknown command. Type help.');
+if(!has)return T('File not found.');
+if(c==='type')T(f[n]);
+if(c==='edit'){$('fname').value=n;$('code').value=f[n];T('Opened in Notepad.')}
+if(c==='run')exec(n,f[n]);
+if(c==='del'){delete f[n];await put(f);T('Deleted '+n)}};
+if(!stored)say('This browser blocks storage, so nothing will be kept after you close the page.');
+</script>
+</body>
+</html>
