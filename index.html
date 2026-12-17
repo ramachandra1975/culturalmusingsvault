@@ -32,15 +32,22 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}
 <section>
 <h2>How to use this vault</h2>
 <button id="play">Play voice guide</button> <button id="stop">Stop</button>
-<ol id="guide"><li><b>What this is.</b> A private vault for notes, small files, code links and demo API keys. Your saved items stay in this browser. The exception is running code, which sends it to an outside compiler service.</li><li><b>Choose how to enter.</b> Select Continue as guest to try it without an account. Guest items disappear when you leave. To keep items, enter a username and a passphrase of at least 8 characters, then select Sign in or create account.</li><li><b>Remember your passphrase.</b> It cannot be recovered or reset. A new username creates a new vault, so check your spelling.</li><li><b>Save something.</b> Under Save to the vault, pick a site. Type a note, or choose a file under 500 KB, then select Encrypt and save.</li><li><b>Read or delete.</b> Select Open to view a note, text file or image. Other files can be stored but not previewed or downloaded here. Delete removes an item immediately.</li><li><b>API keys.</b> Enter a name and select Create key. Copy it at once, because it is shown only once. Select Revoke to cancel it. These are practice keys and connect to nothing.</li><li><b>Code sources.</b> Paste an https repository address and select Add source. Open visits it. Public GitHub, GitLab and Bitbucket projects also offer a ZIP download.</li><li><b>Describe your software.</b> Pick a language, explain what you want, and select Create request and starter file. Paste the request into an AI assistant or give it to a developer.</li><li><b>Use your database.</b> Type SQL and select Run SQL. It is saved encrypted for signed-in users. Up to 100 rows are shown per result.</li><li><b>Write code in Notepad.</b> Name your file, for example main.c or app.py, and type the code. Save keeps it encrypted for signed-in users, and Download copies it to your device.</li><li><b>Run code.</b> Put any input in the Input for the program box, then select Run. This needs internet and sends your code and input to wandbox.org, so include nothing private. Compiler errors appear in the command prompt. HTML files show a preview. Use the database box for SQL. VBScript and batch files run only on Windows.</li><li><b>Use the command prompt.</b> Type help, dir, type, edit, run, del or cls, then press Enter. Add a file name after type, edit, run and del. It works only on your saved files, not on your computer.</li><li><b>Finish.</b> Select Lock vault. On a shared computer, remember that saved vaults stay in the browser until its site data is cleared.</li></ol>
+<ol id="guide"><li><b>What this is.</b> A private vault for notes, small files, code links and demo API keys. In demo mode, saved items stay in this browser. The exception is running code, which sends it to an outside compiler service.</li><li><b>Demo or real account.</b> Demo keeps everything in this browser. A real account saves to your server once it is set up: create an account, confirm your email, then log in with your vault passphrase. Use it on one device at a time.</li><li><b>Choose how to enter the demo.</b> Select Continue as guest to try it without an account. Guest items disappear when you leave. To keep items, enter a username and a passphrase of at least 8 characters, then select Sign in or create account.</li><li><b>Remember your passphrase.</b> It cannot be recovered or reset. A new username creates a new vault, so check your spelling.</li><li><b>Save something.</b> Under Save to the vault, pick a site. Type a note, or choose a file under 500 KB, then select Encrypt and save.</li><li><b>Read or delete.</b> Select Open to view a note, text file or image. Other files can be stored but not previewed or downloaded here. Delete removes an item immediately.</li><li><b>API keys.</b> Enter a name and select Create key. Copy it at once, because it is shown only once. Select Revoke to cancel it. These are practice keys and connect to nothing.</li><li><b>Code sources.</b> Paste an https repository address and select Add source. Open visits it. Public GitHub, GitLab and Bitbucket projects also offer a ZIP download.</li><li><b>Describe your software.</b> Pick a language, explain what you want, and select Create request and starter file. Paste the request into an AI assistant or give it to a developer.</li><li><b>Use your database.</b> Type SQL and select Run SQL. It is saved encrypted for signed-in users. Up to 100 rows are shown per result.</li><li><b>Write code in Notepad.</b> Name your file, for example main.c or app.py, and type the code. Save keeps it encrypted for signed-in users, and Download copies it to your device.</li><li><b>Run code.</b> Put any input in the Input for the program box, then select Run. This needs internet and sends your code and input to wandbox.org, so include nothing private. Compiler errors appear in the command prompt. HTML files show a preview. Use the database box for SQL. VBScript and batch files run only on Windows.</li><li><b>Use the command prompt.</b> Type help, dir, type, edit, run, del or cls, then press Enter. Add a file name after type, edit, run and del. It works only on your saved files, not on your computer.</li><li><b>Finish.</b> Select Lock vault. On a shared computer, remember that saved vaults stay in the browser until its site data is cleared.</li></ol>
 </section>
 <p id="msg" role="status"></p>
 <section id="lock">
-<h2 id="lt">Sign in</h2>
+<h2 id="lt">Demo (this browser only)</h2>
 <label>Username<input id="user" autocomplete="username"></label>
 <label>Passphrase (8 or more characters)<input id="pw" type="password"></label>
 <button id="go">Sign in or create account</button> <button id="guest">Continue as guest</button>
 <p class="m">A forgotten passphrase can’t be recovered.</p>
+</section>
+<section id="real">
+<h2>Real account (saved on the server)</h2>
+<label>Email<input id="email" type="email" autocomplete="email"></label>
+<label>Password<input id="apw" type="password"></label>
+<label>Vault passphrase (12 or more characters)<input id="vpw" type="password"></label>
+<button id="rup">Create account</button> <button id="rin">Log in</button>
 </section>
 <div id="app" hidden>
 <section>
@@ -102,13 +109,14 @@ int main(void){ printf("Hello\n"); return 0; }</textarea></label>
 </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=i=>document.getElementById(i),E=new TextEncoder(),D=new TextDecoder(),NAME='cm-vault';
 const b64=b=>{let s='';new Uint8Array(b).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
 const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let db=null,key=null,stored=true,guest=false,store=NAME;
 const say=t=>$('msg').textContent=t;
-function persist(){if(guest)return true;try{localStorage.setItem(store,JSON.stringify(db));return true}catch(e){say('Couldn’t save in this browser. This change lasts only until you close the page.');return false}}
+function persist(){if(guest)return true;if(cloud)return upload();try{localStorage.setItem(store,JSON.stringify(db));return true}catch(e){say('Couldn’t save in this browser. This change lasts only until you close the page.');return false}}
 async function enc(t){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,E.encode(t)))}}
 const dec=async o=>D.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},key,un(o.d)));
 $('go').onclick=async()=>{
@@ -121,7 +129,7 @@ const base=await crypto.subtle.importKey('raw',E.encode(p),'PBKDF2',false,['deri
 key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 if(db){try{await dec(db.check)}catch(e){key=null;return say('Wrong passphrase. Try again.')}}
 else{db={salt:b64(salt),check:await enc('ok'),items:[],keys:[]};persist()}
-$('pw').value='';say('');repos();$('lock').hidden=true;$('app').hidden=false;draw()};
+$('pw').value='';say('');repos();$('lock').hidden=$('real').hidden=true;$('app').hidden=false;draw()};
 function row(list,text,buttons){const li=document.createElement('li');li.textContent=text+' ';buttons.forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;li.append(b,' ')});$(list).append(li)}
 async function draw(){
 $('items').textContent='';$('keys').textContent='';
@@ -148,7 +156,7 @@ $('mk').onclick=async()=>{
 const k='cm_demo_'+b64(crypto.getRandomValues(new Uint8Array(24))).replace(/\W/g,'');
 db.keys.push({name:$('kn').value.trim()||'Unnamed key',end:k.slice(-4),hash:b64(await crypto.subtle.digest('SHA-256',E.encode(k)))});
 persist();$('new').textContent='Copy it now, it is shown only once:\n'+k;$('kn').value='';draw()};
-$('out').onclick=()=>location.reload();
+$('out').onclick=async()=>{await chain;if(cloud)await sb.auth.signOut();location.reload()};
 
 function link(li,text,href){const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_blank';a.rel='noopener noreferrer';li.append(' ',a)}
 function repos(){const list=$('repos');list.textContent='';(db.repos||[]).forEach((r,i)=>{const u=new URL(r),p=u.pathname.replace(/^\/|\/$|\.git$/g,''),li=document.createElement('li');
@@ -164,7 +172,7 @@ if(u.protocol!=='https:'||u.username||u.password)return say('Use an https addres
 (db.repos=db.repos||[]).push(u.origin+u.pathname);persist();$('repo').value='';say('Source added.');repos()};
 
 $('guest').onclick=async()=>{guest=true;key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);db={items:[],keys:[]};
-say('Guest mode: nothing is saved.');$('lock').hidden=true;$('app').hidden=false;draw();repos()};
+say('Guest mode: nothing is saved.');$('lock').hidden=$('real').hidden=true;$('app').hidden=false;draw();repos()};
 let run=0;
 function quiet(){run++;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('#guide li').forEach(l=>l.classList.remove('on'))}
 $('stop').onclick=quiet;
@@ -224,6 +232,28 @@ if(c==='type')T(f[n]);
 if(c==='edit'){$('fname').value=n;$('code').value=f[n];T('Opened in Notepad.')}
 if(c==='run')exec(n,f[n]);
 if(c==='del'){delete f[n];await put(f);T('Deleted '+n)}};
+
+// Put your Supabase project URL and public anon key here. Never the service_role key.
+const SB_URL='https://YOUR-PROJECT.supabase.co',SB_ANON='YOUR-ANON-KEY';
+let cloud=null,chain=Promise.resolve();
+const sb=window.supabase&&!SB_URL.includes('YOUR-')?window.supabase.createClient(SB_URL,SB_ANON):null;
+function upload(){const body=new Blob([JSON.stringify(db)]),path=cloud;
+chain=chain.then(()=>sb.storage.from('vault').upload(path,body,{upsert:true,cacheControl:'0'})).then(r=>say(r.error?'NOT saved to the server: '+r.error.message:'Saved to your account.')).catch(e=>say('NOT saved to the server: '+e.message));return true}
+const ready=()=>sb||(say('Real accounts are not set up yet. Use the demo, or add your Supabase details to index.html.'),false);
+const cred=()=>({email:$('email').value.trim(),password:$('apw').value});
+$('rup').onclick=async()=>{if(!ready())return;const{error}=await sb.auth.signUp(cred());say(error?error.message:'Check your email to confirm, then log in.')};
+$('rin').onclick=async()=>{if(!ready())return;const p=$('vpw').value;if(p.length<12)return say('Use a vault passphrase of at least 12 characters.');
+const{data,error}=await sb.auth.signInWithPassword(cred());if(error)return say(error.message);
+const uid=data.user.id,box=sb.storage.from('vault');
+const l=await box.list(uid,{search:'workspace.json'});if(l.error)return say('Could not reach your storage: '+l.error.message);
+let saved=null;
+if(l.data.some(f=>f.name==='workspace.json')){const d=await box.download(uid+'/workspace.json?t='+Date.now());if(d.error)return say('Could not load your data: '+d.error.message);saved=JSON.parse(await d.data.text())}
+const salt=saved?un(saved.salt):crypto.getRandomValues(new Uint8Array(16));
+const base=await crypto.subtle.importKey('raw',E.encode(p),'PBKDF2',false,['deriveKey']);
+key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+if(saved){try{await dec(saved.check)}catch(e){key=null;return say('Wrong vault passphrase.')}}
+db=saved||{salt:b64(salt),check:await enc('ok'),items:[],keys:[]};guest=false;cloud=uid+'/workspace.json';if(!saved)upload();
+$('apw').value=$('vpw').value='';$('lock').hidden=$('real').hidden=true;$('app').hidden=false;draw();repos()};
 if(!stored)say('This browser blocks storage, so nothing will be kept after you close the page.');
 </script>
 </body>
