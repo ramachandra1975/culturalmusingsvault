@@ -287,5 +287,467 @@ const page=['<!doctype html>','<html lang="en">','<head>','<meta charset="utf-8"
 $('fname').value='lesson.html';$('code').value=page;number();$('web').hidden=false;$('web').srcdoc=page;$('web').scrollIntoView({block:'center'});say('Cartoon ready. The HTML is in Notepad.')};
 if(!stored)say('This browser blocks storage, so nothing will be kept after you close the page.');
 </script>
+<!-- ===== CULTURAL MUSINGS FORGE v2: generator + tester + self-healing injector + voice-over =====
+    <style>
+#cmfx{margin:32px auto;padding:20px;max-width:1280px;box-sizing:border-box;background:#17120c;color:#eadcbf;border:1px solid #6e5429;border-radius:12px;font:15px/1.55 system-ui,sans-serif;text-align:left}
+#cmfx *{box-sizing:border-box}
+#cmfx h2{margin:0 0 4px;color:#d8ad5c}
+#cmfx .fx-sub{margin:0 0 16px;opacity:.75}
+#cmfx .fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#cmfx .fx-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+#cmfx label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#c5a46a}
+#cmfx input,#cmfx select,#cmfx textarea{width:100%;padding:9px;background:#0e0b07;color:#f1e6cf;border:1px solid #55401f;border-radius:7px;font:14px system-ui,sans-serif}
+#cmfx textarea.fx-code{font:12px/1.45 ui-monospace,monospace}
+#cmfx .fx-row{display:flex;flex-wrap:wrap;gap:8px}
+#cmfx button,#cmfx-voice button{padding:9px 13px;background:#7a5a22;color:#fff6e3;border:0;border-radius:7px;cursor:pointer;font:600 13px system-ui,sans-serif}
+#cmfx button:hover,#cmfx-voice button:hover{background:#96702d}
+#cmfx button:disabled{opacity:.4;cursor:default}
+#cmfx details{border:1px solid #55401f;border-radius:8px;padding:8px}
+#cmfx summary{cursor:pointer;color:#d8ad5c}
+#cmfx .fx-slot{display:grid;grid-template-columns:24px 115px 1fr;gap:6px;align-items:center;margin-top:6px}
+#cmfx .fx-check{flex-direction:row;align-items:center;gap:8px;margin-top:10px}
+#cmfx .fx-check input{width:auto}
+#cmfx-issues{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+#cmfx #cmfx-issues button{text-align:left;background:#2a1710;border-left:3px solid #d0673f;font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#cmfx iframe{width:100%;height:460px;background:#fff;border:1px solid #55401f;border-radius:8px}
+#cmfx-log{height:170px;overflow:auto;margin:0;padding:10px;background:#090705;border-radius:8px;font:12px/1.5 ui-monospace,monospace;color:#bfe0a8;white-space:pre-wrap;overflow-wrap:anywhere}
+#cmfx-voice{display:none;position:fixed;right:16px;bottom:16px;z-index:2147483000;width:min(400px,calc(100vw - 32px));background:#17120c;color:#eadcbf;border:1px solid #96702d;border-radius:12px;box-shadow:0 10px 30px #0009;font:14px/1.6 system-ui,sans-serif}
+#cmfx-voice.on{display:block}
+#cmfx-voice .vh{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid #55401f}
+#cmfx-voice select{flex:1;min-width:0;padding:8px;background:#0e0b07;color:#f1e6cf;border:1px solid #55401f;border-radius:7px}
+#cmfx-lines{position:relative;height:190px;overflow-y:auto;padding:8px 10px;scroll-behavior:smooth}
+#cmfx-lines p{margin:0 0 6px;padding:5px 7px;border-radius:7px;opacity:.5;transition:.25s}
+#cmfx-lines p.now{opacity:1;background:#3a2b10;border-left:3px solid #d8ad5c}
+@media(max-width:850px){#cmfx .fx-grid{grid-template-columns:1fr}}
+</style>
+
+<section id="cmfx">
+  <h2>AI HTML Forge</h2>
+  <p class="fx-sub">Test a page, see the exact line of each problem, repair it, and copy the result to GitHub. API keys are optional.</p>
+  <div class="fx-grid">
+    <div class="fx-col">
+      <label>What do you want? (optional if you are only repairing)
+        <textarea id="cmfx-req" rows="3" placeholder="Create a responsive navigation bar. Fix the broken checkout form."></textarea></label>
+      <label>Your HTML code (leave empty to generate a new page)
+        <textarea id="cmfx-src" class="fx-code" rows="12" spellcheck="false" wrap="off"></textarea></label>
+      <label>...or load a file<input id="cmfx-file" type="file" accept=".html,.htm,text/html"></label>
+      <b>Without an API key</b>
+      <div class="fx-row">
+        <button type="button" data-fx="test">1. Find issues</button>
+        <button type="button" data-fx="fix">2. Auto-fix (no key)</button>
+        <button type="button" data-fx="prompt">3. Copy prompt for a free AI chat</button>
+      </div>
+      <label>Paste the free AI's reply here
+        <textarea id="cmfx-reply" class="fx-code" rows="4" spellcheck="false"></textarea></label>
+      <div class="fx-row"><button type="button" data-fx="apply">4. Apply reply and re-test</button></div>
+      <details>
+        <summary>With API keys (optional, 20 slots)</summary>
+        <div id="cmfx-slots"></div>
+        <label class="fx-check"><input type="checkbox" id="cmfx-remember"> Remember these keys in this browser (leave off on a shared computer)</label>
+        <div class="fx-row" style="margin-top:10px">
+          <button type="button" data-fx="run">Generate / Repair with AI</button>
+          <button type="button" data-fx="stop" disabled>Cancel</button>
+          <button type="button" data-fx="clearkeys">Clear all keys</button>
+        </div>
+      </details>
+      <div class="fx-row"><button type="button" data-fx="voice">Voice-over</button></div>
+    </div>
+    <div class="fx-col">
+      <iframe id="cmfx-view" title="Live preview" sandbox="allow-scripts allow-forms"></iframe>
+      <div id="cmfx-issues"></div>
+      <pre id="cmfx-log" aria-live="polite">Ready.</pre>
+      <label>Full index.html output
+        <textarea id="cmfx-out" class="fx-code" rows="12" spellcheck="false" wrap="off"></textarea></label>
+      <div class="fx-row">
+        <button type="button" data-fx="retest">Re-test output</button>
+        <button type="button" data-fx="copy">Copy for GitHub</button>
+        <button type="button" data-fx="download">Download index.html</button>
+        <button type="button" data-fx="reuse">Use output as input</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="cmfx-voice" role="dialog" aria-label="Voice guide">
+  <div class="vh">
+    <b style="flex:1">Voice guide</b>
+    <button type="button" data-v="play">Play</button>
+    <button type="button" data-v="pause">Pause</button>
+    <button type="button" data-v="close">Close</button>
+  </div>
+  <div id="cmfx-lines"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const box = document.getElementById("cmfx");
+  const $ = id => document.getElementById("cmfx-" + id);
+  const btn = n => box.querySelector('[data-fx="' + n + '"]');
+  const MAX_TRIES = 3;
+
+  // Place the Forge after the cartoon section, so it shares that section's lock state
+  const anchor = [...document.querySelectorAll("h2")].find(h => /cartoon lesson/i.test(h.textContent));
+  const host = anchor && anchor.closest("section, .card, .panel");
+  if (host) host.after(box);
+
+  const MODELS = {gemini:"gemini-flash-latest", groq:"openai/gpt-oss-120b", openrouter:"openrouter/auto"};
+  const STORE = "cmfx-key-slots";
+  let slots = Array.from({length:20}, () => ({p:"gemini", k:"", m:MODELS.gemini}));
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE));
+    if (Array.isArray(saved) && saved.length === 20) { slots = saved; $("remember").checked = true; }
+  } catch {}
+  function persist() {
+    try { $("remember").checked ? localStorage.setItem(STORE, JSON.stringify(slots)) : localStorage.removeItem(STORE); } catch {}
+  }
+  function drawSlots() {
+    $("slots").replaceChildren(...slots.map((s, i) => {
+      const row = document.createElement("div"); row.className = "fx-slot";
+      row.innerHTML = '<span>' + (i + 1) + '</span><select><option value="gemini">Gemini</option><option value="groq">Groq</option><option value="openrouter">OpenRouter</option></select><input type="password" autocomplete="off" placeholder="API key (optional)"><span></span><span>model</span><input>';
+      const sel = row.querySelector("select"), [key, model] = row.querySelectorAll("input");
+      sel.value = s.p; key.value = s.k; model.value = s.m;
+      sel.onchange = () => { s.p = sel.value; s.m = model.value = MODELS[s.p]; persist(); };
+      key.oninput = () => { s.k = key.value.trim(); persist(); };
+      model.oninput = () => { s.m = model.value.trim(); persist(); };
+      return row;
+    }));
+  }
+  drawSlots();
+  $("remember").onchange = persist;
+  $("file").onchange = async e => { const f = e.target.files[0]; if (f) $("src").value = await f.text(); };
+
+  const log = m => { const l = $("log"); l.textContent += "\n" + m; l.scrollTop = l.scrollHeight; };
+
+  /* ---------- The Brain: round-robin over filled slots, with failover ---------- */
+  let turn = 0;
+  async function call(slot, system, user, signal) {
+    let url, headers = {"Content-Type":"application/json"}, body;
+    if (slot.p === "gemini") {
+      url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(slot.m) + ":generateContent";
+      headers["x-goog-api-key"] = slot.k;
+      body = {systemInstruction:{parts:[{text:system}]}, contents:[{role:"user",parts:[{text:user}]}]};
+    } else {
+      url = slot.p === "groq" ? "https://api.groq.com/openai/v1/chat/completions" : "https://openrouter.ai/api/v1/chat/completions";
+      headers.Authorization = "Bearer " + slot.k;
+      body = {model:slot.m, messages:[{role:"system",content:system},{role:"user",content:user}]};
+    }
+    const r = await fetch(url, {method:"POST", headers, body:JSON.stringify(body), signal});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error("API " + r.status + ": " + (d.error?.message || r.statusText));
+    const t = slot.p === "gemini"
+      ? (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("")
+      : d.choices?.[0]?.message?.content;
+    if (!t) throw new Error("The model returned an empty response.");
+    return unfence(t);
+  }
+  async function ask(system, user, signal) {
+    const live = slots.map((s, i) => ({...s, n:i + 1})).filter(s => s.k);
+    if (!live.length) throw new Error("No key entered. Add one in any slot, or use steps 1 to 4, which need no key.");
+    let last;
+    for (let j = 0; j < live.length; j++) {
+      const s = live[turn++ % live.length];
+      try { return await call(s, system, user, signal); }
+      catch (x) { if (x.name === "AbortError") throw x; last = x; log("  slot " + s.n + " failed: " + x.message); }
+    }
+    throw last;
+  }
+  const unfence = t => t.trim().replace(/^```\w*\s*/, "").replace(/\s*```$/, "");
+
+  const RULES = "You are a front-end engineer. Produce valid HTML/CSS/JS that runs client-side on static hosting (GitHub Pages). All text in English. Never embed API keys or secrets. ";
+  const PATCH = 'Reply ONLY with a JSON array of patches: [{"find":"exact text copied from the file, unique in it, without line numbers","replace":"new text"}]. Use "find":"@head" or "find":"@body" to insert before </head> or </body>. Keep patches minimal. Never rewrite unrelated code.';
+  const NEWPAGE = "Reply with ONE complete self-contained HTML document and nothing else.";
+
+  function applyPatches(src, raw) {
+    const s = raw.indexOf("["), e = raw.lastIndexOf("]");
+    if (s < 0 || e < s) throw new Error("No JSON patch array in the reply.");
+    const list = JSON.parse(raw.slice(s, e + 1));
+    if (!Array.isArray(list) || !list.length) throw new Error("Empty patch list.");
+    let out = src;
+    for (const p of list) {
+      if (typeof p.replace !== "string" || typeof p.find !== "string" || !p.find) throw new Error("Malformed patch.");
+      if (p.find === "@head" || p.find === "@body") {
+        const tag = p.find === "@head" ? "</head>" : "</body>";
+        const i = out.toLowerCase().lastIndexOf(tag);
+        out = i < 0 ? out + "\n" + p.replace : out.slice(0, i) + p.replace + "\n" + out.slice(i);
+      } else {
+        const i = out.indexOf(p.find);
+        if (i < 0 || out.indexOf(p.find, i + 1) >= 0) throw new Error("Patch anchor is missing or not unique: " + p.find.slice(0, 100));
+        out = out.slice(0, i) + p.replace + out.slice(i + p.find.length);
+      }
+    }
+    return out;
+  }
+
+  /* ---------- The Tester: every issue carries a line number where one exists ---------- */
+  const lineAt = (s, i) => s.slice(0, i).split("\n").length;
+  function scan(html) {
+    const issues = [], edits = [], stack = [], ids = new Map(), links = [];
+    const watch = new Set("div section article aside nav header footer main form table button select textarea script style ul ol span a label h1 h2 h3 h4 h5 h6 iframe pre code svg".split(" "));
+    const re = /<!--[\s\S]*?(?:-->|$)|<(\/?)([a-zA-Z][\w:-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+    const add = (i, msg) => issues.push({line:lineAt(html, i), msg});
+    let m;
+    while ((m = re.exec(html))) {
+      if (!m[2]) continue;
+      const tag = m[2].toLowerCase(), at = m.index;
+      if (m[1]) {
+        if (!watch.has(tag)) continue;
+        let k = stack.length - 1; while (k >= 0 && stack[k].tag !== tag) k--;
+        if (k < 0) { add(at, "Extra </" + tag + "> with no opening tag"); edits.push({at, del:m[0].length, ins:""}); continue; }
+        const open = stack.splice(k).slice(1).reverse();
+        open.forEach(o => add(o.at, "<" + o.tag + "> opened here is never closed (needed before line " + lineAt(html, at) + ")"));
+        if (open.length) edits.push({at, del:0, ins:open.map(o => "</" + o.tag + ">").join("")});
+        continue;
+      }
+      const attrs = m[3];
+      const id = /(?:^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+      if (id) { const v = id[1] ?? id[2] ?? id[3]; if (ids.has(v)) add(at, 'Duplicate id "' + v + '" (first used on line ' + ids.get(v) + ")"); else ids.set(v, lineAt(html, at)); }
+      if (tag === "a") { const h = /(?:^|\s)href\s*=\s*["']#([^"']+)["']/i.exec(attrs); if (h) links.push({at, id:h[1]}); }
+      if (tag === "img" && !/(?:^|\s)alt(?:\s|=|$)/i.test(attrs)) { add(at, "Image has no alt text"); edits.push({at:at + 4, del:0, ins:' alt=""'}); }
+      if (tag === "script" || tag === "style" || tag === "textarea") {
+        const close = new RegExp("</" + tag + "\\s*>", "ig"); close.lastIndex = re.lastIndex;
+        const c = close.exec(html);
+        if (!c) { add(at, "<" + tag + "> opened here is never closed (place the closing tag by hand)"); break; }
+        re.lastIndex = close.lastIndex; continue;
+      }
+      if (watch.has(tag) && !/\/\s*$/.test(attrs)) stack.push({tag, at});
+    }
+    if (stack.length) {
+      stack.forEach(o => add(o.at, "<" + o.tag + "> opened here is never closed"));
+      const b = html.toLowerCase().lastIndexOf("</body>");
+      edits.push({at:b < 0 ? html.length : b, del:0, ins:stack.reverse().map(o => "</" + o.tag + ">").join("")});
+    }
+    links.forEach(l => { if (l.id !== "top" && !ids.has(l.id)) add(l.at, "Link points to #" + l.id + " but no element has that id"); });
+    if (!/^\s*<!doctype/i.test(html)) { issues.push({line:1, msg:"Missing <!DOCTYPE html>"}); edits.push({at:0, del:0, ins:"<!DOCTYPE html>\n"}); }
+    const head = /<head(?:\s[^>]*)?>/i.exec(html);
+    if (head && !/name\s*=\s*["']?viewport/i.test(html)) {
+      add(head.index, "Missing viewport tag (page will look tiny on phones)");
+      edits.push({at:head.index + head[0].length, del:0, ins:'<meta name="viewport" content="width=device-width, initial-scale=1">'});
+    }
+    return {issues, edits};
+  }
+  function autoFix(html) {
+    const e = scan(html).edits.sort((a, b) => b.at - a.at);
+    for (const x of e) html = html.slice(0, x.at) + x.ins + html.slice(x.at + x.del);
+    return {html, count:e.length};
+  }
+
+  function runtimeChecks(html) {
+    return new Promise(done => {
+      const token = Math.random().toString(36).slice(2);
+      // One line only, so the browser's reported line numbers match the user's file
+      const probe = "<script>(()=>{for(const k of ['localStorage','sessionStorage']){try{window[k]}catch(x){const s={},o={getItem:n=>n in s?s[n]:null,setItem:(n,v)=>{s[n]=String(v)},removeItem:n=>{delete s[n]},clear:()=>{for(const n in s)delete s[n]}};Object.defineProperty(window,k,{value:o})}}" +
+        "const E=[],P=parent,add=(m,l,u)=>E.length<40&&E.push({msg:String(m),line:l||0,url:u||''});" +
+        "addEventListener('error',e=>{const t=e.target;if(t&&t!==window&&t.tagName){const u=t.getAttribute('src')||t.getAttribute('href')||'';add('File did not load: '+u,0,u)}else add('JavaScript error: '+e.message,e.filename&&!/srcdoc/.test(e.filename)?0:e.lineno)},true);" +
+        "addEventListener('unhandledrejection',e=>add('Unhandled promise: '+(e.reason&&e.reason.message||e.reason)));" +
+        "const ce=console.error;console.error=(...a)=>{add('console.error: '+a.join(' '));ce(...a)};" +
+        "const send=()=>{const d=document.documentElement;if(d.scrollWidth>d.clientWidth+4)add('Layout: page is '+(d.scrollWidth-d.clientWidth)+'px wider than the screen');P.postMessage({cmfx:'" + token + "',errors:E},'*')};" +
+        "addEventListener('load',()=>setTimeout(send,1500));setTimeout(send,6500)})()<\/script>";
+      let tested;
+      if (/<head(?:\s[^>]*)?>/i.test(html)) tested = html.replace(/<head(?:\s[^>]*)?>/i, m => m + probe);
+      else if (/<!doctype[^>]*>/i.test(html)) tested = html.replace(/<!doctype[^>]*>/i, m => m + probe);
+      else tested = probe + html;
+      const finish = errs => {
+        clearTimeout(timer); removeEventListener("message", on);
+        done(errs.map(x => ({msg:x.msg, line:x.line || (x.url && html.includes(x.url) ? lineAt(html, html.indexOf(x.url)) : 0)})));
+      };
+      const on = e => { if (e.source === $("view").contentWindow && e.data && e.data.cmfx === token) finish(e.data.errors); };
+      const timer = setTimeout(() => finish([{msg:"Page did not respond in 9 seconds (possibly a frozen script)", line:0}]), 9000);
+      addEventListener("message", on);
+      $("view").srcdoc = tested;
+    });
+  }
+
+  function jump(area, html, line) {
+    const rows = html.split("\n"), start = rows.slice(0, line - 1).join("\n").length + (line > 1 ? 1 : 0);
+    area.focus(); area.setSelectionRange(start, start + (rows[line - 1] || "").length);
+    area.scrollTop = Math.max(0, (line - 4) * (parseFloat(getComputedStyle(area).lineHeight) || 17));
+  }
+  const describe = i => (i.line ? "Line " + i.line + ": " : "") + i.msg;
+  async function test(html, area) {
+    log("Testing...");
+    $("issues").replaceChildren();
+    const found = [...scan(html).issues, ...await runtimeChecks(html)].sort((a, b) => a.line - b.line);
+    const rows = html.split("\n");
+    $("issues").replaceChildren(...found.map(i => {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = describe(i) + (i.line && rows[i.line - 1] ? "  >>  " + rows[i.line - 1].trim().slice(0, 140) : "");
+      if (i.line && area) b.onclick = () => jump(area, area.value, i.line);
+      return b;
+    }));
+    log(found.length ? "  " + found.length + " issue(s) found. Click one to jump to its line." : "  ok: no issues detected");
+    return found.map(describe);
+  }
+
+  /* ---------- The Loop ---------- */
+  let ctl = null, working = false;
+  function busy(on) {
+    working = on;
+    ["run","test","fix","apply","retest"].forEach(n => btn(n).disabled = on);
+    btn("stop").disabled = !(on && ctl);
+  }
+  async function run() {
+    const req = $("req").value.trim();
+    let html = $("src").value;
+    if (!req && !html.trim()) return log("Type what you want, paste HTML, or both.");
+    ctl = new AbortController(); busy(true); $("log").textContent = "Started.";
+    try {
+      let errs;
+      if (html.trim()) {
+        errs = await test(html, $("src"));
+        if (!errs.length && !req) { $("out").value = html; return log("Nothing to repair."); }
+      } else {
+        log("Generating new page...");
+        html = await ask(RULES + NEWPAGE, req, ctl.signal);
+        $("out").value = html;
+        errs = await test(html, $("out"));
+        if (!errs.length) return log("Done. Ready to copy.");
+      }
+      let note = "";
+      for (let n = 1; n <= MAX_TRIES; n++) {
+        ctl.signal.throwIfAborted();
+        log("Attempt " + n + " of " + MAX_TRIES + "...");
+        const reply = await ask(RULES + PATCH,
+          "REQUIREMENTS:\n" + (req || "Fix the detected issues.") + "\n\nISSUES:\n" + (errs.join("\n") || "none") + note + "\n\nFILE:\n" + html, ctl.signal);
+        let next;
+        try { next = applyPatches(html, reply); }
+        catch (x) { log("  patch rejected: " + x.message); note = "\n\nYour previous patch was rejected: " + x.message; continue; }
+        html = next; note = ""; $("out").value = html;
+        errs = await test(html, $("out"));
+        if (!errs.length) return log("No issues detected. Ready to copy.");
+      }
+      log("Stopped after " + MAX_TRIES + " attempts. Review the listed lines before publishing.");
+    } catch (x) {
+      log(x.name === "AbortError" ? "Cancelled." : "Error: " + x.message);
+    } finally { ctl = null; busy(false); }
+  }
+
+  async function guarded(fn) {
+    if (working) return;
+    busy(true); $("log").textContent = "Started.";
+    try { await fn(); } catch (x) { log("Error: " + x.message); } finally { busy(false); }
+  }
+  const current = () => $("out").value.trim() ? $("out") : $("src");
+
+  box.addEventListener("click", async e => {
+    const a = e.target.closest("[data-fx]"); if (!a) return;
+    switch (a.dataset.fx) {
+      case "run": if (!working) run(); break;
+      case "stop": ctl && ctl.abort(); break;
+      case "voice": openVoice(); break;
+      case "clearkeys":
+        slots.forEach(s => s.k = ""); $("remember").checked = false; persist(); drawSlots(); log("All keys cleared."); break;
+      case "test": guarded(async () => {
+        if (!$("src").value.trim()) return log("Paste or load your HTML first.");
+        await test($("src").value, $("src")); }); break;
+      case "retest": guarded(async () => {
+        if (!$("out").value.trim()) return log("No output yet.");
+        await test($("out").value, $("out")); }); break;
+      case "fix": guarded(async () => {
+        const from = current();
+        if (!from.value.trim()) return log("Paste or load your HTML first.");
+        const r = autoFix(from.value); $("out").value = r.html;
+        log(r.count + " safe fix(es) applied. Anything still listed needs your edit or step 3.");
+        await test(r.html, $("out")); }); break;
+      case "prompt": guarded(async () => {
+        const code = current().value, req = $("req").value.trim();
+        if (!code.trim() && !req) return log("Type what you want or paste your HTML first.");
+        let text;
+        if (code.trim()) {
+          const errs = await test(code, current());
+          text = RULES + PATCH + "\n\nREQUIREMENTS:\n" + (req || "Fix the detected issues.") + "\n\nISSUES:\n" + (errs.join("\n") || "none") + "\n\nFILE:\n" + code;
+        } else text = RULES + NEWPAGE + "\n\nREQUIREMENTS:\n" + req;
+        try { await navigator.clipboard.writeText(text); log("Prompt copied. Paste it into Gemini, ChatGPT or Claude, then paste the reply into the box and press step 4."); }
+        catch { $("reply").value = text; $("reply").select(); log("Press Ctrl+C to copy the prompt, then replace it with the AI's reply."); }
+      }); break;
+      case "apply": guarded(async () => {
+        const reply = unfence($("reply").value);
+        if (!reply) return log("Paste the AI's reply first.");
+        const html = /^<(!doctype|html)/i.test(reply) ? reply : applyPatches(current().value, reply);
+        $("out").value = html; $("reply").value = "";
+        await test(html, $("out")); }); break;
+      case "reuse": if ($("out").value) { $("src").value = $("out").value; $("out").value = ""; log("Output moved to input."); } break;
+      case "copy":
+        if (!$("out").value) return log("No output yet.");
+        try { await navigator.clipboard.writeText($("out").value); log("Copied. In GitHub: index.html > Edit > select all > paste > Commit."); }
+        catch { $("out").select(); log("Press Ctrl+C to copy the selected code."); }
+        break;
+      case "download": {
+        if (!$("out").value) return log("No output yet.");
+        const l = document.createElement("a");
+        l.href = URL.createObjectURL(new Blob([$("out").value], {type:"text/html"}));
+        l.download = "index.html"; l.click();
+        setTimeout(() => URL.revokeObjectURL(l.href), 1000); }
+    }
+  });
+
+  /* ---------- Auto-updating voice-over with scrolling dialogue ---------- */
+  const synth = window.speechSynthesis;
+  const panel = $("voice"), lines = $("lines");
+  const TEXT = [
+    "The newest addition is the AI HTML Forge.",
+    "Paste or load your page, and press Find issues. Each problem is listed with its line number where one is available.",
+    "No API key is needed for this. Auto-fix repairs the safe, mechanical problems by itself.",
+    "For harder problems, copy the ready prompt into any free AI chat, paste the reply back, and press Apply.",
+    "If you do have API keys, there are twenty optional slots, and the Forge rotates between them.",
+    "When you are satisfied with the preview, press Copy for GitHub, or download the finished index dot html."];
+
+  function script() {
+    // Rebuilt on every play from the headings on the page, so future sections join automatically.
+    const heads = [...document.querySelectorAll("h2")]
+      .filter(h => !box.contains(h) && h.getClientRects().length)
+      .map(h => h.dataset.voice || "Section: " + h.textContent.trim() + ".");
+    return ["Welcome to the Culturalmusings Vault.", ...heads, ...TEXT];
+  }
+
+  let run_id = 0;
+  function hush() { run_id++; synth && synth.cancel(); }
+  function play() {
+    hush();
+    const id = run_id, L = script();
+    lines.replaceChildren(...L.map(t => Object.assign(document.createElement("p"), {textContent:t})));
+    panel.querySelector('[data-v="pause"]').textContent = "Pause";
+    const show = i => {
+      [...lines.children].forEach((p, j) => p.classList.toggle("now", i === j));
+      const p = lines.children[i];
+      lines.scrollTo({top: p.offsetTop - lines.clientHeight / 3, behavior:"smooth"});
+    };
+    if (!synth) return show(0);
+    synth.resume();
+    const step = i => {
+      if (id !== run_id || i >= L.length) return;
+      show(i);
+      const u = new SpeechSynthesisUtterance(L[i]);
+      u.lang = "en-IN"; u.rate = .95;
+      const vs = synth.getVoices();
+      const v = vs.find(x => x.lang.replace("_","-") === u.lang) || vs.find(x => x.lang.startsWith(u.lang.slice(0,2)));
+      if (v) u.voice = v;
+      u.onend = () => step(i + 1);
+      synth.speak(u);
+    };
+    step(0);
+  }
+  function openVoice() { panel.classList.add("on"); play(); }
+
+  panel.addEventListener("click", e => {
+    const b = e.target.closest("[data-v]"); if (!b) return;
+    if (b.dataset.v === "play") play();
+    if (b.dataset.v === "close") { hush(); panel.classList.remove("on"); }
+    if (b.dataset.v === "pause" && synth) {
+      const resume = b.textContent === "Resume";
+      resume ? synth.resume() : synth.pause();
+      b.textContent = resume ? "Pause" : "Resume";
+    }
+  });
+
+  // Take over the page's existing "Play voice guide" button; let its "Stop" also stop this one.
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || panel.contains(b) || box.contains(b)) return;
+    const t = b.textContent.trim().toLowerCase();
+    if (t === "play voice guide") { e.stopImmediatePropagation(); e.preventDefault(); openVoice(); }
+    else if (t === "stop" && panel.classList.contains("on")) { hush(); panel.classList.remove("on"); }
+  }, true);
+})();
+</script>
 </body>
 </html>
