@@ -733,7 +733,7 @@ if(store('cmai_seen')!==VERSION){fab.classList.add('cmai-hasnew');}
 applyUI(curLang());
 })();
 </script>
-  <!-- ===== CM AI HTML STUDIO v1.1.0 : paste immediately before </body> (after the last script) ===== -->
+<!-- ===== CM AI HTML STUDIO v1.1.0 : paste immediately before </body> (after the last script) ===== -->
 <style id="cmai-style">
 #cmai-fab{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:linear-gradient(135deg,#7a1f2b,#4a0f18);color:#f3d98b;border:1px solid #d4af37;border-radius:999px;padding:10px 18px;font:600 14px Georgia,serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 #cmai-fab:hover{filter:brightness(1.15)}
@@ -836,12 +836,12 @@ root.innerHTML=[
 '<input type="file" id="cmai-file" accept=".html,.htm,.txt" style="display:none">',
 '<div class="cmai-row"><div><label>Page languages</label><input id="cmai-langs" value="English, Hindi, Telugu"></div>',
 '<div><label>Backend wrapper</label><select id="cmai-back"><option value="static">Static HTML/JS</option><option value="wordpress">WordPress block</option><option value="php">PHP site</option><option value="flask">Python / Flask</option></select></div></div>',
-'<div class="cmai-row"><div><label>AI provider</label><select id="cmai-prov"><option value="anthropic">Anthropic Claude</option><option value="gemini">Google Gemini</option><option value="none">None (built-in rules only)</option></select></div>',
+'<div class="cmai-row"><div><label>AI provider</label><select id="cmai-prov"><option value="none" selected>No API key (offline, built-in)</option><option value="anthropic">Anthropic Claude (needs key)</option><option value="gemini">Google Gemini (needs key)</option></select></div>',
 '<div><label>Model (editable)</label><input id="cmai-model" value="claude-sonnet-5-5"></div></div>',
 '<label>API key (stays in this tab)</label><input id="cmai-key" type="password" autocomplete="off" placeholder="paste your own key">',
 '<div class="cmai-row"><div><label>Base URL for relative links</label><input id="cmai-base" placeholder="https://www.culturalmusings.com/"></div>',
 '<div><label>Max AI attempts</label><input id="cmai-max" type="number" min="1" max="5" value="3"></div></div>',
-'<div class="cmai-chk" style="color:#e8c76a">No API key? Leave it empty: built-in templates and rules work offline.</div>',
+'<div class="cmai-chk" style="color:#e8c76a">Offline is selected by default: no key needed. Choose Claude or Gemini above only if you have a key.</div>',
 '<label class="cmai-chk"><input type="checkbox" id="cmai-rem"> Remember key for this tab only</label>',
 '<label class="cmai-chk"><input type="checkbox" id="cmai-links" checked> Check external links (reachability only)</label>',
 '<button class="cmai-btn cmai-run" id="cmai-run" data-i18n="run"></button><div id="cmai-log" aria-live="polite"></div></div>',
@@ -1268,14 +1268,15 @@ $('#cmai-run').addEventListener('click',run);
 $('#cmai-sample').addEventListener('click',function(){$('#cmai-html').value=SAMPLE;$('#cmai-mode').value='repair';log('Loaded a broken sample. Run it in Repair mode.','info');});
 $('#cmai-openf').addEventListener('click',function(){$('#cmai-file').click();});
 $('#cmai-file').addEventListener('change',function(e){var f=e.target.files[0];if(!f){return;}var r=new FileReader();r.onload=function(){$('#cmai-html').value=String(r.result);};r.readAsText(f);});
-$('#cmai-prov').addEventListener('change',function(e){var v=e.target.value;if(v==='gemini'){$('#cmai-model').value='gemini-2.5-flash';}else if(v==='anthropic'){$('#cmai-model').value='claude-sonnet-5-5';}});
+function provUI(){var v=$('#cmai-prov').value,off=v==='none';if(v==='gemini'){$('#cmai-model').value='gemini-2.5-flash';}else if(v==='anthropic'){$('#cmai-model').value='claude-sonnet-5-5';}$('#cmai-key').disabled=off;$('#cmai-model').disabled=off;$('#cmai-key').style.opacity=$('#cmai-model').style.opacity=off?'.4':'1';}
+$('#cmai-prov').addEventListener('change',provUI);provUI();
 $$('.cmai-tab').forEach(function(t){t.addEventListener('click',function(){var id=t.getAttribute('data-t');$$('.cmai-tab').forEach(function(x){x.classList.toggle('cmai-on',x===t);});$$('.cmai-pane').forEach(function(p){p.classList.toggle('cmai-on',p.id==='cmai-'+id);});});});
 $('#cmai-cp').addEventListener('click',function(){copy(st.html,this);});
 $('#cmai-cs').addEventListener('click',function(){copy(snippetOf(st.html),this);});
 $('#cmai-dl').addEventListener('click',function(){var u=URL.createObjectURL(new Blob([st.html],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download='ai-studio-output.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);});
 $('#cmai-vrate').addEventListener('change',function(){if(voice.playing){voiceStart(false);}});
 if(window.speechSynthesis){speechSynthesis.onvoiceschanged=function(){};}
-try{var sk=sessionStorage.getItem('cmai_key');if(sk){$('#cmai-key').value=sk;$('#cmai-rem').checked=true;}}catch(e){}
+try{var sk=sessionStorage.getItem('cmai_key');if(sk){$('#cmai-key').value=sk;$('#cmai-rem').checked=true;$('#cmai-prov').value='anthropic';provUI();}}catch(e){}
 
 /* ---------- Auto-update: the vault's existing voice guide also narrates this enhancement ---------- */
 document.addEventListener('click',function(e){
