@@ -733,5 +733,561 @@ if(store('cmai_seen')!==VERSION){fab.classList.add('cmai-hasnew');}
 applyUI(curLang());
 })();
 </script>
+  <!-- ===== CM AI HTML STUDIO v1.1.0 : paste immediately before </body> (after the last script) ===== -->
+<style id="cmai-style">
+#cmai-fab{position:fixed;left:16px;bottom:16px;z-index:2147483000;background:linear-gradient(135deg,#7a1f2b,#4a0f18);color:#f3d98b;border:1px solid #d4af37;border-radius:999px;padding:10px 18px;font:600 14px Georgia,serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#cmai-fab:hover{filter:brightness(1.15)}
+#cmai-fab .cmai-new{display:none;margin-left:8px;background:#d4af37;color:#3a0a12;border-radius:8px;padding:0 6px;font-size:11px}
+#cmai-fab.cmai-hasnew .cmai-new{display:inline-block}
+#cmai-root{position:fixed;inset:0;z-index:2147483001;background:rgba(10,4,6,.8);display:none}
+#cmai-root.cmai-open{display:flex}
+.cmai-win{margin:auto;width:min(1320px,97vw);height:min(880px,95vh);background:#1b0c10;color:#efe3d0;border:1px solid #d4af37;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;font:14px/1.5 Georgia,serif}
+.cmai-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#2a1016;border-bottom:1px solid #5b2a33}
+.cmai-head h2{margin:0;font:700 17px Georgia,serif;color:#f3d98b;flex:1;letter-spacing:.3px}
+.cmai-grid{display:grid;grid-template-columns:minmax(330px,40%) 1fr;flex:1;min-height:0}
+.cmai-left{padding:12px 14px;overflow:auto;border-right:1px solid #5b2a33}
+.cmai-right{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cmai-win label{display:block;margin:8px 0 3px;color:#d9b95a;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.cmai-win input,.cmai-win select,.cmai-win textarea{width:100%;box-sizing:border-box;background:#120709;color:#efe3d0;border:1px solid #5b2a33;border-radius:6px;padding:7px 9px;font:13px Georgia,serif}
+.cmai-win textarea{font-family:Consolas,Menlo,monospace;font-size:12px;resize:vertical}
+.cmai-row{display:flex;gap:8px}.cmai-row>*{flex:1;min-width:0}
+.cmai-btn{background:#7a1f2b;color:#f8e7b0;border:1px solid #d4af37;border-radius:7px;padding:8px 12px;font:600 13px Georgia,serif;cursor:pointer;width:auto}
+.cmai-btn:hover{filter:brightness(1.2)}.cmai-btn[disabled]{opacity:.5;cursor:wait}
+.cmai-btn.cmai-ghost{background:transparent}
+.cmai-run{width:100%;margin-top:12px;padding:11px;font-size:14px}
+.cmai-chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#cdbb98}
+.cmai-chk input{width:auto}
+#cmai-log{margin-top:10px;height:150px;overflow:auto;background:#0d0507;border:1px solid #4a2128;border-radius:6px;padding:6px 8px;font:12px/1.45 Consolas,Menlo,monospace}
+#cmai-log div.ok{color:#8fd694}#cmai-log div.bad{color:#ff8f8f}#cmai-log div.warn{color:#e8c76a}#cmai-log div.info{color:#cdbb98}
+.cmai-tabs{display:flex;gap:4px;padding:8px 10px 0;background:#2a1016;border-bottom:1px solid #5b2a33}
+.cmai-tab{background:#1b0c10;color:#cdbb98;border:1px solid #5b2a33;border-bottom:none;border-radius:7px 7px 0 0;padding:6px 14px;cursor:pointer;font:600 13px Georgia,serif}
+.cmai-tab.cmai-on{background:#7a1f2b;color:#f8e7b0;border-color:#d4af37}
+.cmai-pane{display:none;flex:1;min-height:0;padding:10px;overflow:auto}
+.cmai-pane.cmai-on{display:flex;flex-direction:column;gap:8px}
+#cmai-frame{flex:1;width:100%;min-height:280px;background:#fff;border:1px solid #5b2a33;border-radius:6px}
+#cmai-out{flex:1;min-height:300px}
+#cmai-rep ul{margin:4px 0 12px 18px;padding:0}#cmai-rep li{margin:2px 0}
+#cmai-rep .e{color:#ff9d9d}#cmai-rep .w{color:#e8c76a}#cmai-rep .g{color:#8fd694}
+#cmai-voice{position:fixed;right:16px;bottom:16px;width:min(420px,92vw);z-index:2147483002;background:#1b0c10;border:1px solid #d4af37;border-radius:12px;color:#efe3d0;box-shadow:0 8px 30px rgba(0,0,0,.6);display:none;font:14px/1.5 Georgia,serif}
+#cmai-voice.cmai-open{display:block}
+#cmai-voice .vh{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#2a1016;border-radius:12px 12px 0 0;color:#f3d98b;font-weight:700}
+#cmai-voice .vh span{flex:1}
+#cmai-vtext{position:relative;height:170px;overflow:auto;padding:10px 14px;scroll-behavior:smooth}
+#cmai-vtext p{margin:0 0 10px;opacity:.55;transition:opacity .25s,color .25s}
+#cmai-vtext p.cmai-cur{opacity:1;color:#f3d98b;font-weight:600}
+#cmai-vnote{padding:0 14px 6px;font-size:11px;color:#e8c76a}
+#cmai-voice .vc{display:flex;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid #5b2a33;flex-wrap:wrap}
+#cmai-voice select,#cmai-voice input{background:#120709;color:#efe3d0;border:1px solid #5b2a33;border-radius:6px;padding:4px 6px;font:12px Georgia,serif}
+@media(max-width:860px){.cmai-grid{grid-template-columns:1fr;overflow:auto}.cmai-left{border-right:none;border-bottom:1px solid #5b2a33;overflow:visible}.cmai-right{min-height:520px}}
+</style>
+<script id="cmai-script">
+(function(){
+'use strict';
+if(window.__cmai){return;}
+var VERSION='1.1.0';
+var S1='<scr'+'ipt>',S2='<\/scr'+'ipt>';
+var RE_COMMENT=new RegExp('<'+'!--[\\s\\S]*?--'+'>','g');
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function store(k,v){try{if(v===undefined){return localStorage.getItem(k);}localStorage.setItem(k,v);}catch(e){return null;}}
+
+/* ---------- UI strings (English / Telugu / Hindi) ---------- */
+var UI={
+en:{title:'AI HTML Studio',mode:'Mode',modeG:'Generate a new page',modeR:'Repair an existing page',modeS:'Create a snippet to inject',req:'What do you need?',html:'Existing HTML (for repair / snippet)',run:'Generate, test and self-heal',preview:'Live preview',code:'Code',report:'Test report',copy:'Copy HTML',snip:'Copy paste-ready snippet',dl:'Download .html',voice:'Voice guide',play:'Play',pause:'Pause',stop:'Stop',sample:'Load broken sample',open:'Open file'},
+te:{title:'ఏఐ హెచ్‌టిఎంఎల్ స్టూడియో',mode:'విధానం',modeG:'కొత్త పేజీ తయారు చేయి',modeR:'ఉన్న పేజీని బాగుచేయి',modeS:'చొప్పించే స్నిప్పెట్ తయారు చేయి',req:'మీకు ఏమి కావాలి?',html:'ఉన్న హెచ్‌టిఎంఎల్ (బాగుచేయడానికి / స్నిప్పెట్‌కు)',run:'తయారు చేసి, పరీక్షించి, బాగుచేయి',preview:'ప్రత్యక్ష ప్రివ్యూ',code:'కోడ్',report:'పరీక్ష నివేదిక',copy:'హెచ్‌టిఎంఎల్ కాపీ',snip:'అతికించే స్నిప్పెట్ కాపీ',dl:'.html డౌన్‌లోడ్',voice:'వాయిస్ గైడ్',play:'ప్లే',pause:'ఆపు',stop:'ముగించు',sample:'లోపభూయిష్ట నమూనా',open:'ఫైల్ తెరువు'},
+hi:{title:'एआई एचटीएमएल स्टूडियो',mode:'मोड',modeG:'नया पेज बनाएँ',modeR:'मौजूदा पेज ठीक करें',modeS:'इंजेक्ट करने का स्निपेट बनाएँ',req:'आपको क्या चाहिए?',html:'मौजूदा एचटीएमएल (मरम्मत / स्निपेट के लिए)',run:'बनाएँ, जाँचें और ठीक करें',preview:'लाइव प्रीव्यू',code:'कोड',report:'जाँच रिपोर्ट',copy:'एचटीएमएल कॉपी',snip:'पेस्ट-रेडी स्निपेट कॉपी',dl:'.html डाउनलोड',voice:'वॉइस गाइड',play:'चलाएँ',pause:'रोकें',stop:'बंद करें',sample:'खराब नमूना लोड करें',open:'फ़ाइल खोलें'}
+};
+var VLANG={en:'en-IN',te:'te-IN',hi:'hi-IN'};
+var LANGCODE={en:'en',te:'te',hi:'hi'};
+
+/* ---------- Feature registry: drives the voice-over, so new features are narrated automatically ---------- */
+var CMAI={version:VERSION,features:[
+{id:'intro',text:{en:'Welcome to the AI HTML Studio, a new addition to the Culturalmusings Vault.',te:'కల్చరల్ మ్యూజింగ్స్ వాల్ట్‌లో కొత్తగా చేరిన ఏఐ హెచ్‌టిఎంఎల్ స్టూడియోకు స్వాగతం.',hi:'कल्चरल म्यूज़िंग्स वॉल्ट में नए जुड़े एआई एचटीएमएल स्टूडियो में आपका स्वागत है।'}},
+{id:'input',text:{en:'Describe what you need in plain words, or paste a page that is broken.',te:'మీకు కావలసినది సాధారణ మాటల్లో వివరించండి, లేదా పని చేయని పేజీని అతికించండి.',hi:'सरल शब्दों में बताइए कि आपको क्या चाहिए, या कोई खराब पेज यहाँ चिपकाइए।'}},
+{id:'modes',text:{en:'Choose a mode: generate a new page, repair a page, or create a snippet to inject.',te:'కొత్త పేజీ తయారు చేయడం, పేజీని బాగుచేయడం, లేదా చొప్పించే స్నిప్పెట్ తయారు చేయడం, ఏదైనా ఎంచుకోండి.',hi:'मोड चुनिए: नया पेज बनाना, पेज की मरम्मत, या जोड़ने के लिए स्निपेट बनाना।'}},
+{id:'tester',text:{en:'The tester loads your page in a safe sandbox and collects script errors, missing images, unreachable links, and layout overflow.',te:'టెస్టర్ మీ పేజీని సురక్షితమైన శాండ్‌బాక్స్‌లో తెరిచి, స్క్రిప్ట్ లోపాలు, లేని చిత్రాలు, చేరలేని లింకులు, లేఅవుట్ సమస్యలను సేకరిస్తుంది.',hi:'टेस्टर आपके पेज को सुरक्षित सैंडबॉक्स में चलाकर स्क्रिप्ट की त्रुटियाँ, गायब चित्र, न खुलने वाले लिंक और लेआउट की समस्याएँ इकट्ठा करता है।'}},
+{id:'heal',text:{en:'Then the self-healing loop asks your AI model for a fix, injects it in the right place, and tests again, up to three times.',te:'తర్వాత స్వయంచికిత్స చక్రం మీ ఏఐ మోడల్‌ను పరిష్కారం అడిగి, సరైన చోట చొప్పించి, మళ్లీ పరీక్షిస్తుంది, గరిష్టంగా మూడు సార్లు.',hi:'फिर स्वयं-उपचार चक्र आपके एआई मॉडल से सुधार माँगता है, उसे सही जगह जोड़ता है और दोबारा जाँचता है, अधिकतम तीन बार।'}},
+{id:'offline',text:{en:'No API key? No problem. Built-in templates still generate pages and snippets, and built-in rules fix common problems.',te:'ఏపీఐ కీ లేదా? పర్వాలేదు. అంతర్నిర్మిత టెంప్లేట్లు పేజీలను, స్నిప్పెట్‌లను తయారు చేస్తాయి, నియమాలు సాధారణ సమస్యలను సరిచేస్తాయి.',hi:'एपीआई कुंजी नहीं है? कोई बात नहीं। अंतर्निहित टेम्पलेट पेज और स्निपेट बनाते हैं, और नियम आम समस्याएँ ठीक करते हैं।'}},
+{id:'key',text:{en:'Your key stays in this browser tab and is sent only to the provider you choose.',te:'మీ కీ ఈ బ్రౌజర్ ట్యాబ్‌లోనే ఉంటుంది, మీరు ఎంచుకున్న ప్రొవైడర్‌కు మాత్రమే పంపబడుతుంది.',hi:'आपकी कुंजी इसी ब्राउज़र टैब में रहती है और केवल आपके चुने प्रदाता को भेजी जाती है।'}},
+{id:'output',text:{en:'When the result is clean, copy the code, or copy the paste-ready snippet for your index dot html on GitHub.',te:'ఫలితం శుభ్రంగా ఉన్నప్పుడు కోడ్‌ను కాపీ చేయండి, లేదా గిట్‌హబ్‌లోని index.html లో అతికించే స్నిప్పెట్‌ను కాపీ చేయండి.',hi:'नतीजा साफ़ हो जाए तो कोड कॉपी कीजिए, या गिटहब की index.html में चिपकाने वाला स्निपेट कॉपी कीजिए।'}},
+{id:'langs',text:{en:'Pick the languages of your page, and the studio adds a translation dictionary automatically.',te:'మీ పేజీ భాషలను ఎంచుకోండి, స్టూడియో అనువాద నిఘంటువును ఆటోమేటిక్‌గా జోడిస్తుంది.',hi:'अपने पेज की भाषाएँ चुनिए, स्टूडियो अनुवाद शब्दकोश अपने आप जोड़ देता है।'}}
+],
+addFeature:function(f){if(f&&f.id&&f.text){CMAI.features=CMAI.features.filter(function(x){return x.id!==f.id;});CMAI.features.push(f);if(voice.open){renderScript();}}}};
+window.__cmai=CMAI;window.CMAI=CMAI;
+
+/* ---------- Language state ---------- */
+function curLang(){var l=store('cmai_lang');if(l&&UI[l]){return l;}var n=(navigator.language||'en').slice(0,2).toLowerCase();return UI[n]?n:'en';}
+function firstLangCode(){var v=($('#cmai-langs')||{}).value||'en';var m=v.toLowerCase();if(/hindi/.test(m)&&!/^\s*english/.test(m)){return 'hi';}if(/telugu/.test(m)&&!/^\s*english/.test(m)){return 'te';}return 'en';}
+
+/* ---------- Markup ---------- */
+var root=document.createElement('div');root.id='cmai-root';
+root.innerHTML=[
+'<div class="cmai-win" role="dialog" aria-modal="true" aria-label="AI HTML Studio">',
+'<div class="cmai-head"><h2 data-i18n="title"></h2>',
+'<select id="cmai-uilang" style="width:auto" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>',
+'<button class="cmai-btn cmai-ghost" id="cmai-vopen" data-i18n="voice"></button>',
+'<button class="cmai-btn cmai-ghost" id="cmai-close" aria-label="Close">✕</button></div>',
+'<div class="cmai-grid"><div class="cmai-left">',
+'<label data-i18n="mode"></label><select id="cmai-mode"><option value="generate" data-i18n="modeG"></option><option value="repair" data-i18n="modeR"></option><option value="snippet" data-i18n="modeS"></option></select>',
+'<label data-i18n="req"></label><textarea id="cmai-req" rows="4" placeholder="e.g. A responsive navigation bar and contact form in English, Hindi and Telugu"></textarea>',
+'<label data-i18n="html"></label><textarea id="cmai-html" rows="7" spellcheck="false" placeholder="&lt;!DOCTYPE html&gt; ..."></textarea>',
+'<div class="cmai-row" style="margin-top:6px"><button class="cmai-btn cmai-ghost" id="cmai-sample" data-i18n="sample"></button><button class="cmai-btn cmai-ghost" id="cmai-openf" data-i18n="open"></button></div>',
+'<input type="file" id="cmai-file" accept=".html,.htm,.txt" style="display:none">',
+'<div class="cmai-row"><div><label>Page languages</label><input id="cmai-langs" value="English, Hindi, Telugu"></div>',
+'<div><label>Backend wrapper</label><select id="cmai-back"><option value="static">Static HTML/JS</option><option value="wordpress">WordPress block</option><option value="php">PHP site</option><option value="flask">Python / Flask</option></select></div></div>',
+'<div class="cmai-row"><div><label>AI provider</label><select id="cmai-prov"><option value="anthropic">Anthropic Claude</option><option value="gemini">Google Gemini</option><option value="none">None (built-in rules only)</option></select></div>',
+'<div><label>Model (editable)</label><input id="cmai-model" value="claude-sonnet-5-5"></div></div>',
+'<label>API key (stays in this tab)</label><input id="cmai-key" type="password" autocomplete="off" placeholder="paste your own key">',
+'<div class="cmai-row"><div><label>Base URL for relative links</label><input id="cmai-base" placeholder="https://www.culturalmusings.com/"></div>',
+'<div><label>Max AI attempts</label><input id="cmai-max" type="number" min="1" max="5" value="3"></div></div>',
+'<div class="cmai-chk" style="color:#e8c76a">No API key? Leave it empty: built-in templates and rules work offline.</div>',
+'<label class="cmai-chk"><input type="checkbox" id="cmai-rem"> Remember key for this tab only</label>',
+'<label class="cmai-chk"><input type="checkbox" id="cmai-links" checked> Check external links (reachability only)</label>',
+'<button class="cmai-btn cmai-run" id="cmai-run" data-i18n="run"></button><div id="cmai-log" aria-live="polite"></div></div>',
+'<div class="cmai-right"><div class="cmai-tabs"><button class="cmai-tab cmai-on" data-t="pv" data-i18n="preview"></button><button class="cmai-tab" data-t="cd" data-i18n="code"></button><button class="cmai-tab" data-t="rp" data-i18n="report"></button></div>',
+'<div class="cmai-pane cmai-on" id="cmai-pv"><iframe id="cmai-frame" sandbox="allow-scripts" title="Live preview"></iframe></div>',
+'<div class="cmai-pane" id="cmai-cd"><div class="cmai-row" style="flex:none"><button class="cmai-btn" id="cmai-cp" data-i18n="copy"></button><button class="cmai-btn" id="cmai-cs" data-i18n="snip"></button><button class="cmai-btn" id="cmai-dl" data-i18n="dl"></button></div><textarea id="cmai-out" readonly spellcheck="false"></textarea></div>',
+'<div class="cmai-pane" id="cmai-rp"><div id="cmai-rep"></div></div></div></div></div>'
+].join('');
+document.body.appendChild(root);
+
+var fab=document.createElement('button');fab.id='cmai-fab';fab.type='button';
+fab.innerHTML='✦ AI Studio<span class="cmai-new">NEW</span>';document.body.appendChild(fab);
+
+var vbox=document.createElement('div');vbox.id='cmai-voice';
+vbox.innerHTML=['<div class="vh"><span data-i18n="voice"></span><button class="cmai-btn cmai-ghost" id="cmai-vx" aria-label="Close" style="padding:2px 8px">✕</button></div>',
+'<div id="cmai-vtext" aria-live="polite"></div><div id="cmai-vnote"></div>',
+'<div class="vc"><button class="cmai-btn" id="cmai-vplay" data-i18n="play"></button><button class="cmai-btn cmai-ghost" id="cmai-vpause" data-i18n="pause"></button><button class="cmai-btn cmai-ghost" id="cmai-vstop" data-i18n="stop"></button>',
+'<select id="cmai-vlang"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>',
+'<input id="cmai-vrate" type="range" min="0.7" max="1.3" step="0.1" value="1" style="width:80px" aria-label="Speed"></div>'].join('');
+document.body.appendChild(vbox);
+
+/* ---------- i18n ---------- */
+function applyUI(l){
+  $$('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');el.textContent=(UI[l]&&UI[l][k])||UI.en[k]||k;});
+  $('#cmai-uilang').value=l;$('#cmai-vlang').value=l;document.documentElement.setAttribute('data-cmai-lang',l);
+}
+function setLang(l){store('cmai_lang',l);applyUI(l);if(voice.open&&!voice.playing){renderScript();}}
+
+/* ---------- Voice-over with scrolling dialogue box ---------- */
+var voice={open:false,playing:false,idx:0,timer:null,gen:0};
+function lines(){var l=curLang();return CMAI.features.map(function(f){return f.text[l]||f.text.en;});}
+function renderScript(){var b=$('#cmai-vtext');b.innerHTML='';lines().forEach(function(s,i){var p=document.createElement('p');p.textContent=s;p.setAttribute('data-i',i);b.appendChild(p);});}
+function markCur(i){
+  var b=$('#cmai-vtext'),ps=$$('p',b);ps.forEach(function(p,k){p.classList.toggle('cmai-cur',k===i);});
+  var p=ps[i];if(p){var y=Math.max(0,p.offsetTop-b.clientHeight/2+p.offsetHeight/2);if(b.scrollTo){b.scrollTo({top:y,behavior:'smooth'});}else{b.scrollTop=y;}}
+}
+function pickVoice(code){var vs=window.speechSynthesis?speechSynthesis.getVoices():[];for(var i=0;i<vs.length;i++){if(vs[i].lang.replace('_','-')===code){return vs[i];}}for(i=0;i<vs.length;i++){if(vs[i].lang.slice(0,2)===code.slice(0,2)){return vs[i];}}return null;}
+function voiceOpen(){voice.open=true;vbox.classList.add('cmai-open');if(!$('#cmai-vtext').children.length){renderScript();}}
+function voiceStop(silent){
+  voice.gen++;voice.playing=false;clearTimeout(voice.timer);
+  if(window.speechSynthesis){speechSynthesis.cancel();}
+  $$('#cmai-vtext p').forEach(function(p){p.classList.remove('cmai-cur');});
+  if(!silent){$('#cmai-vnote').textContent='';}
+}
+function voiceStart(queueOnly){
+  var l=curLang(),L=lines(),code=VLANG[l],gen=++voice.gen;
+  voiceOpen();renderScript();voice.playing=true;voice.idx=0;
+  var v=pickVoice(code);
+  $('#cmai-vnote').textContent=(window.speechSynthesis&&!v)?('No '+l.toUpperCase()+' voice is installed on this device; text will still scroll.'):'';
+  if(!window.speechSynthesis){timed(L,0,gen);return;}
+  function go(){
+    L.forEach(function(s,i){
+      var u=new SpeechSynthesisUtterance(s);u.lang=code;if(v){u.voice=v;}u.rate=parseFloat($('#cmai-vrate').value)||1;
+      u.onstart=function(){if(voice.gen===gen){voice.idx=i;markCur(i);}};
+      u.onend=function(){if(voice.gen===gen&&i===L.length-1){voice.playing=false;}};
+      speechSynthesis.speak(u);
+    });
+  }
+  if(queueOnly){go();}else{speechSynthesis.cancel();setTimeout(go,80);}
+}
+function timed(L,i,gen){if(voice.gen!==gen||i>=L.length){voice.playing=false;return;}markCur(i);voice.timer=setTimeout(function(){timed(L,i+1,gen);},Math.max(2600,L[i].length*70));}
+
+/* ---------- Static analysis ---------- */
+var VOID={area:1,base:1,br:1,col:1,embed:1,hr:1,img:1,input:1,link:1,meta:1,param:1,source:1,track:1,wbr:1};
+var OPT={html:1,head:1,body:1,p:1,li:1,dt:1,dd:1,tr:1,td:1,th:1,thead:1,tbody:1,tfoot:1,option:1,optgroup:1,colgroup:1,caption:1,rp:1,rt:1};
+function balance(src){
+  var s=src.replace(RE_COMMENT,'').replace(/<(script|style|textarea|title)\b([^>]*)>[\s\S]*?<\/\1\s*>/gi,'<$1$2></$1>');
+  var re=/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g,m,st=[],out=[],j;
+  while((m=re.exec(s))){
+    var close=m[1]==='/',n=m[2].toLowerCase(),self=m[3]==='/';
+    if(VOID[n]||(self&&!close)){continue;}
+    if(!close){st.push(n);continue;}
+    var k=st.lastIndexOf(n);
+    if(k<0){if(!OPT[n]){out.push({t:'stray',n:n});}continue;}
+    for(j=st.length-1;j>k;j--){if(!OPT[st[j]]){out.push({t:'unclosed',n:st[j]});}}
+    st.length=k;
+  }
+  for(j=st.length-1;j>=0;j--){if(!OPT[st[j]]){out.push({t:'unclosed',n:st[j]});}}
+  return out;
+}
+function staticAudit(h){
+  var e=[],w=[],b=balance(h),seen={};
+  b.forEach(function(x){var key=x.t+x.n;seen[key]=(seen[key]||0)+1;});
+  Object.keys(seen).forEach(function(k){var t=k.indexOf('unclosed')===0?'unclosed':'stray',n=k.slice(t.length);e.push((t==='unclosed'?'Unclosed <'+n+'> tag':'Stray closing </'+n+'> tag')+(seen[k]>1?' (x'+seen[k]+')':''));});
+  if(!/<!doctype/i.test(h)){w.push('Missing <!DOCTYPE html>');}
+  if(/<html[\s>]/i.test(h)&&!/<html[^>]*\blang=/i.test(h)){w.push('<html> has no lang attribute');}
+  if(/<head[\s>]/i.test(h)){
+    if(!/<meta[^>]+charset/i.test(h)){w.push('Missing meta charset');}
+    if(!/<meta[^>]+viewport/i.test(h)){w.push('Missing meta viewport');}
+    if(!/<title[\s>]/i.test(h)){w.push('Missing <title>');}
+  }
+  return {errors:e,warns:w};
+}
+
+/* ---------- Sandbox probe (runs inside the preview iframe) ---------- */
+function probe(ID){
+  var R={errors:[],res:[],cons:[],warn:[]};
+  function send(){try{parent.postMessage({cmai:1,id:ID,r:R},'*');}catch(e){}}
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.src||t.href)){R.res.push(t.tagName+' '+((t.getAttribute&&(t.getAttribute('src')||t.getAttribute('href')))||t.src||t.href));}else{R.errors.push((e.message||'Script error')+(e.lineno?' (line '+e.lineno+')':''));}},true);
+  window.addEventListener('unhandledrejection',function(e){var x=e.reason;R.errors.push('Unhandled promise rejection: '+((x&&x.message)||x));});
+  ['error','warn'].forEach(function(k){var o=console[k];console[k]=function(){try{R.cons.push(k+': '+Array.prototype.join.call(arguments,' '));}catch(_){}if(o){o.apply(console,arguments);}};});
+  window.addEventListener('load',function(){setTimeout(function(){
+    try{
+      var d=document,i,l,im=d.images;
+      for(i=0;i<im.length;i++){if(im[i].complete&&!im[i].naturalWidth&&im[i].getAttribute('src')){R.res.push('IMG '+im[i].getAttribute('src'));}if(!im[i].hasAttribute('alt')){R.warn.push('Image without alt: '+(im[i].getAttribute('src')||'(inline)'));}}
+      if(d.documentElement.scrollWidth>window.innerWidth+20){R.errors.push('Layout overflow: page is wider than the viewport ('+d.documentElement.scrollWidth+'px)');}
+      var ids={},all=d.querySelectorAll('[id]');for(i=0;i<all.length;i++){ids[all[i].id]=(ids[all[i].id]||0)+1;}
+      Object.keys(ids).forEach(function(k){if(ids[k]>1){R.warn.push('Duplicate id: '+k);}});
+      var bt=d.querySelectorAll('button');for(i=0;i<bt.length;i++){if(!bt[i].textContent.trim()&&!bt[i].getAttribute('aria-label')){R.warn.push('Button without text or aria-label');}}
+      var an=d.querySelectorAll('a');for(i=0;i<an.length;i++){l=an[i].getAttribute('href');if(l===''||l==='#'){R.warn.push('Placeholder link: '+(an[i].textContent.trim().slice(0,30)||'(no text)'));}}
+    }catch(x){R.errors.push('Probe failure: '+x.message);}
+    send();},500);});
+}
+function withProbe(html,id,base){
+  var inj=(base?'<base href="'+base.replace(/"/g,'&quot;')+'">':'')+S1+'('+probe.toString()+')('+JSON.stringify(id)+');'+S2;
+  if(/<head[^>]*>/i.test(html)){return html.replace(/<head[^>]*>/i,function(m){return m+inj;});}
+  if(/<html[^>]*>/i.test(html)){return html.replace(/<html[^>]*>/i,function(m){return m+'<head>'+inj+'</head>';});}
+  return inj+html;
+}
+function runtime(html){
+  return new Promise(function(res){
+    var id=Math.random().toString(36).slice(2),fr=$('#cmai-frame'),done=false,tm;
+    function fin(r){if(done){return;}done=true;window.removeEventListener('message',on);clearTimeout(tm);res(r);}
+    function on(e){if(e.source===fr.contentWindow&&e.data&&e.data.cmai&&e.data.id===id){fin(e.data.r);}}
+    window.addEventListener('message',on);
+    tm=setTimeout(function(){fin({errors:['Page did not finish loading within 8 seconds'],res:[],cons:[],warn:[]});},8000);
+    fr.srcdoc=withProbe(html,id,$('#cmai-base').value.trim());
+  });
+}
+function linkCheck(html){
+  if(!$('#cmai-links').checked){return Promise.resolve([]);}
+  var seen={},urls=[],m,re=/<a\b[^>]*\bhref=["'](https?:\/\/[^"']+)["']/gi;
+  while((m=re.exec(html))&&urls.length<12){if(!seen[m[1]]){seen[m[1]]=1;urls.push(m[1]);}}
+  return Promise.all(urls.map(function(u){
+    var ctl=new AbortController(),t=setTimeout(function(){ctl.abort();},6000);
+    return fetch(u,{mode:'no-cors',signal:ctl.signal}).then(function(){clearTimeout(t);return null;}).catch(function(){clearTimeout(t);return 'Link unreachable: '+u;});
+  })).then(function(r){return r.filter(Boolean);});
+}
+function audit(html){
+  var s=staticAudit(html);
+  return Promise.all([runtime(html),linkCheck(html)]).then(function(x){
+    var r=x[0],errs=s.errors.slice(),warns=s.warns.slice(),rel=!$('#cmai-base').value.trim();
+    r.errors.forEach(function(e){errs.push(e);});
+    r.res.filter(function(e,i,a){return a.indexOf(e)===i;}).forEach(function(e){errs.push('Resource failed to load: '+e+(rel&&!/^[A-Z]+ (https?:|data:)/.test(e)?' (relative URL: set Base URL if this is expected)':''));});
+    r.cons.forEach(function(c){if(/^error:/.test(c)&&!errs.some(function(e){return c.indexOf(e.slice(0,40))>=0;})){errs.push('Console '+c);}});
+    r.warn.forEach(function(wm){if(warns.indexOf(wm)<0){warns.push(wm);}});
+    x[1].forEach(function(wm){warns.push(wm);});
+    return {errors:errs,warns:warns};
+  });
+}
+
+/* ---------- Built-in rule fixer (works with no API key) ---------- */
+var PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="100%" height="100%" fill="#e9e1d3"/><text x="50%" y="50%" text-anchor="middle" fill="#7a1f2b" font-family="Arial" font-size="16">Image unavailable</text></svg>');
+function ruleFix(h,a){
+  var o=h,log=[],n;
+  if(!/<!doctype/i.test(o)){o='<!DOCTYPE html>\n'+o;log.push('Added <!DOCTYPE html>');}
+  if(/<html[\s>]/i.test(o)&&!/<html[^>]*\blang=/i.test(o)){o=o.replace(/<html(?=[\s>])/i,'<html lang="'+firstLangCode()+'"');log.push('Added lang to <html>');}
+  if(/<html[\s>]/i.test(o)&&!/<head[\s>]/i.test(o)){o=o.replace(/<html[^>]*>/i,function(m){return m+'<head></head>';});log.push('Added missing <head>');}
+  if(/<head[^>]*>/i.test(o)){
+    var add='';
+    if(!/<meta[^>]+charset/i.test(o)){add+='<meta charset="utf-8">';log.push('Added meta charset');}
+    if(!/<meta[^>]+viewport/i.test(o)){add+='<meta name="viewport" content="width=device-width, initial-scale=1">';log.push('Added meta viewport');}
+    if(!/<title[\s>]/i.test(o)){add+='<title>Untitled page</title>';log.push('Added <title>');}
+    if(add){o=o.replace(/<head[^>]*>/i,function(m){return m+add;});}
+  }
+  n=0;o=o.replace(/<img\b(?![^>]*\balt=)([^>]*)>/gi,function(m,a){n++;return '<img alt=""'+a+'>';});if(n){log.push('Added alt to '+n+' image(s)');}
+  n=0;o=o.replace(/<a\b(?=[^>]*target=["']?_blank)(?![^>]*\brel=)([^>]*)>/gi,function(m,a){n++;return '<a rel="noopener"'+a+'>';});if(n){log.push('Added rel=noopener to '+n+' link(s)');}
+  if(a){a.errors.forEach(function(e){
+    var m=e.match(/^Resource failed to load: IMG (.+?)(?: \(relative URL.*)?$/);if(!m){return;}
+    var raw=m[1],c=0;
+    o=o.replace(/<img\b[^>]*>/gi,function(tag){
+      var t2=tag.split('src="'+raw+'"').join('src="'+PH+'" data-missing-src="'+raw+'"').split("src='"+raw+"'").join('src="'+PH+'" data-missing-src="'+raw+'"');
+      if(t2!==tag){c++;}return t2;});
+    if(c){log.push('Replaced missing image with a placeholder: '+raw);}
+  });}
+  var un=balance(o).filter(function(x){return x.t==='unclosed';});
+  if(un.length){var cl=un.map(function(x){return '</'+x.n+'>';}).join('');
+    if(/<\/body\s*>/i.test(o)){o=o.replace(/<\/body\s*>/i,function(m){return cl+m;});}else{o+=cl;}
+    log.push('Closed '+un.length+' unclosed tag(s): '+un.map(function(x){return x.n;}).join(', '));}
+  return {html:o,log:log};
+}
+
+/* ---------- Injector ---------- */
+function insertBefore(src,re,h){
+  var g=new RegExp(re.source,'gi'),m,last=null;
+  while((m=g.exec(src))){last=m;}
+  return last?src.slice(0,last.index)+h+'\n'+src.slice(last.index):src+'\n'+h;
+}
+function applyPatches(base,patches,log){
+  var o=base,dom=[];
+  patches.forEach(function(p){
+    var h=String(p.html||''),op=String(p.op||'');
+    if(op==='head_end'){o=insertBefore(o,/<\/head\s*>/,h);}
+    else if(op==='body_end'){o=insertBefore(o,/<\/body\s*>/,h);}
+    else if(op==='body_start'){o=/<body[^>]*>/i.test(o)?o.replace(/<body[^>]*>/i,function(m){return m+'\n'+h;}):h+'\n'+o;}
+    else{dom.push(p);}
+  });
+  if(dom.length){
+    var d=new DOMParser().parseFromString(o,'text/html');
+    dom.forEach(function(p){
+      var el=null;try{el=d.querySelector(p.selector||'');}catch(e){}
+      if(!el){log('Patch target not found: '+p.selector,'warn');return;}
+      var m={append:'beforeend',prepend:'afterbegin',before:'beforebegin',after:'afterend'}[p.op];
+      if(m){el.insertAdjacentHTML(m,String(p.html||''));}else if(p.op==='replace'){el.outerHTML=String(p.html||'');}
+    });
+    o='<!DOCTYPE html>\n'+d.documentElement.outerHTML;
+    log('Selector patches re-serialised the page (formatting may be normalised).','info');
+  }
+  return o;
+}
+
+/* ---------- AI calls ---------- */
+function sysPrompt(mode){
+  var L=$('#cmai-langs').value,B=$('#cmai-back').value;
+  var back={static:'Output pure client-side HTML/CSS/JS that works on any static host.',wordpress:'Output must work when pasted into a WordPress Custom HTML block; avoid inline PHP.',php:'Output client-side code that works inside a PHP site; if server logic is needed, explain it in an HTML comment and keep a client-side fallback.',flask:'Output client-side code that works as a Flask/Jinja template; avoid Jinja syntax unless required.'}[B];
+  var s='You are a senior front-end engineer. Reply with code only: no commentary and no markdown fences.\n'+
+  'Rules: valid HTML5; self-contained (inline CSS and JS, no external libraries, fonts or images); responsive; accessible (alt text, labels, lang); no alert/confirm/prompt; never write a literal closing script tag inside a JavaScript string.\n'+
+  'Localization: put every visible string behind a data-i18n key and include a small inline JS dictionary for these languages: '+L+'. Set the html lang attribute and provide a language selector that switches text live.\n'+back+'\n';
+  if(mode==='generate'){s+='Task: return ONE complete HTML document.';}
+  else if(mode==='repair'){s+='Task: return ONE complete corrected HTML document. Change only what is needed to satisfy the request and remove the listed errors; keep all other content, design and wording unchanged.';}
+  else{s+='Task: return ONLY JSON of the form {"patches":[{"op":"head_end|body_start|body_end|append|prepend|before|after|replace","selector":"CSS selector (empty for head_end/body_end)","html":"markup"}]}. Snippets must be self-contained, use unique cmx- prefixed ids and classes, and must not redesign or remove existing content.';}
+  return s;
+}
+function userPrompt(mode,cur,a,n){
+  var u='Request:\n'+($('#cmai-req').value.trim()||'(fix all listed problems)')+'\n';
+  if(mode!=='generate'||cur){u+='\nCurrent HTML (attempt '+n+'):\n'+cur.slice(0,120000)+'\n';}
+  if(a&&a.errors.length){u+='\nErrors found by the automated tester:\n- '+a.errors.join('\n- ')+'\n';}
+  return u;
+}
+function callAI(sys,usr){
+  var p=$('#cmai-prov').value,key=$('#cmai-key').value.trim(),model=$('#cmai-model').value.trim();
+  if(p==='anthropic'){
+    return fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:model,max_tokens:12000,system:sys,messages:[{role:'user',content:usr}]})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok){throw new Error((j.error&&j.error.message)||('HTTP '+r.status));}return j.content.map(function(c){return c.text||'';}).join('');});});
+  }
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:usr}]}],generationConfig:{maxOutputTokens:12000}})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok){throw new Error((j.error&&j.error.message)||('HTTP '+r.status));}var c=j.candidates&&j.candidates[0];return ((c&&c.content&&c.content.parts)||[]).map(function(x){return x.text||'';}).join('');});});
+}
+function unfence(t){t=String(t).trim();var m=t.match(/```(?:html|json)?\s*([\s\S]*?)```/i);return m?m[1].trim():t;}
+function parsePatches(t){var s=unfence(t),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a){throw new Error('AI did not return JSON patches');}var j=JSON.parse(s.slice(a,b+1));if(!j.patches||!j.patches.length){throw new Error('AI returned no patches');}return j.patches;}
+
+/* ---------- Offline builder (no API key needed) ---------- */
+var SKELETON='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview</title></head><body>\n</body></html>';
+var OD={
+en:{nav_home:'Home',nav_features:'Features',nav_contact:'Contact',hero_h:'Welcome',hero_p:'A clear, fast and accessible page built for you.',hero_btn:'Get started',feat_h:'Features',card1_t:'Fast',card1_p:'Loads quickly on any device.',card2_t:'Accessible',card2_p:'Readable and easy to use.',card3_t:'Multilingual',card3_p:'Switch the language at any time.',ct_h:'Contact us',ct_name:'Your name',ct_email:'Your email',ct_msg:'Your message',ct_send:'Send',ct_ok:'Thank you. Your message is ready to send.',ct_err:'Please fill in every field with a valid email.',lg_h:'Sign in',lg_user:'Username',lg_pass:'Password',lg_btn:'Sign in',lg_err:'Enter both username and password.',lg_ok:'The form is valid. Connect it to your server to sign in.',co_h:'Checkout',co_name:'Full name',co_addr:'Delivery address',co_pay:'Payment method',co_cod:'Cash on delivery',co_upi:'UPI',co_card:'Card',co_total:'Total',co_btn:'Place order',co_ok:'Order details are valid. Connect this form to your server to complete the order.',co_err:'Please enter your name and address.',fq_h:'Questions and answers',fq1_q:'How does it work?',fq1_a:'Choose what you need and follow the steps.',fq2_q:'Can I change the language?',fq2_a:'Yes, use the language selector at the top.',gl_h:'Gallery',gl_cap:'Photo',pr_h:'Pricing',pr_basic:'Basic',pr_pro:'Pro',pr_per:'per month',pr_btn:'Choose',ft_text:'All rights reserved.'},
+hi:{nav_home:'मुखपृष्ठ',nav_features:'विशेषताएँ',nav_contact:'संपर्क',hero_h:'स्वागत है',hero_p:'आपके लिए बना साफ़, तेज़ और सुलभ पेज।',hero_btn:'शुरू करें',feat_h:'विशेषताएँ',card1_t:'तेज़',card1_p:'हर डिवाइस पर जल्दी खुलता है।',card2_t:'सुलभ',card2_p:'पढ़ने और उपयोग में आसान।',card3_t:'बहुभाषी',card3_p:'कभी भी भाषा बदलें।',ct_h:'हमसे संपर्क करें',ct_name:'आपका नाम',ct_email:'आपका ईमेल',ct_msg:'आपका संदेश',ct_send:'भेजें',ct_ok:'धन्यवाद। आपका संदेश भेजने के लिए तैयार है।',ct_err:'कृपया हर खाना सही ईमेल के साथ भरें।',lg_h:'साइन इन',lg_user:'उपयोगकर्ता नाम',lg_pass:'पासवर्ड',lg_btn:'साइन इन',lg_err:'उपयोगकर्ता नाम और पासवर्ड दोनों दर्ज करें।',lg_ok:'फ़ॉर्म सही है। साइन इन के लिए इसे अपने सर्वर से जोड़ें।',co_h:'चेकआउट',co_name:'पूरा नाम',co_addr:'डिलीवरी का पता',co_pay:'भुगतान का तरीका',co_cod:'कैश ऑन डिलीवरी',co_upi:'यूपीआई',co_card:'कार्ड',co_total:'कुल',co_btn:'ऑर्डर करें',co_ok:'ऑर्डर का विवरण सही है। ऑर्डर पूरा करने के लिए इसे अपने सर्वर से जोड़ें।',co_err:'कृपया अपना नाम और पता दर्ज करें।',fq_h:'प्रश्न और उत्तर',fq1_q:'यह कैसे काम करता है?',fq1_a:'अपनी ज़रूरत चुनिए और चरणों का पालन कीजिए।',fq2_q:'क्या मैं भाषा बदल सकता हूँ?',fq2_a:'हाँ, ऊपर भाषा चयनकर्ता का उपयोग कीजिए।',gl_h:'गैलरी',gl_cap:'चित्र',pr_h:'मूल्य',pr_basic:'बेसिक',pr_pro:'प्रो',pr_per:'प्रति माह',pr_btn:'चुनें',ft_text:'सर्वाधिकार सुरक्षित।'},
+te:{nav_home:'హోమ్',nav_features:'ప్రత్యేకతలు',nav_contact:'సంప్రదించండి',hero_h:'స్వాగతం',hero_p:'మీ కోసం తయారైన స్పష్టమైన, వేగవంతమైన, అందరికీ అనువైన పేజీ.',hero_btn:'ప్రారంభించండి',feat_h:'ప్రత్యేకతలు',card1_t:'వేగం',card1_p:'ఏ పరికరంలోనైనా త్వరగా తెరుచుకుంటుంది.',card2_t:'అందరికీ అనువు',card2_p:'చదవడానికి, వాడటానికి సులభం.',card3_t:'బహుభాషా',card3_p:'ఎప్పుడైనా భాష మార్చండి.',ct_h:'మమ్మల్ని సంప్రదించండి',ct_name:'మీ పేరు',ct_email:'మీ ఈమెయిల్',ct_msg:'మీ సందేశం',ct_send:'పంపండి',ct_ok:'ధన్యవాదాలు. మీ సందేశం పంపడానికి సిద్ధంగా ఉంది.',ct_err:'దయచేసి అన్ని ఖాళీలను సరైన ఈమెయిల్‌తో నింపండి.',lg_h:'సైన్ ఇన్',lg_user:'వినియోగదారు పేరు',lg_pass:'పాస్‌వర్డ్',lg_btn:'సైన్ ఇన్',lg_err:'వినియోగదారు పేరు, పాస్‌వర్డ్ రెండూ నమోదు చేయండి.',lg_ok:'ఫారం సరిగ్గా ఉంది. సైన్ ఇన్ కోసం దీనిని మీ సర్వర్‌కు అనుసంధానించండి.',co_h:'చెక్అవుట్',co_name:'పూర్తి పేరు',co_addr:'డెలివరీ చిరునామా',co_pay:'చెల్లింపు విధానం',co_cod:'క్యాష్ ఆన్ డెలివరీ',co_upi:'యూపీఐ',co_card:'కార్డ్',co_total:'మొత్తం',co_btn:'ఆర్డర్ చేయండి',co_ok:'ఆర్డర్ వివరాలు సరిగ్గా ఉన్నాయి. ఆర్డర్ పూర్తి చేయడానికి దీనిని మీ సర్వర్‌కు అనుసంధానించండి.',co_err:'దయచేసి మీ పేరు, చిరునామా నమోదు చేయండి.',fq_h:'ప్రశ్నలు, సమాధానాలు',fq1_q:'ఇది ఎలా పనిచేస్తుంది?',fq1_a:'మీకు కావలసినది ఎంచుకుని దశలను అనుసరించండి.',fq2_q:'భాష మార్చవచ్చా?',fq2_a:'అవును, పైన ఉన్న భాష ఎంపికను వాడండి.',gl_h:'గ్యాలరీ',gl_cap:'ఫోటో',pr_h:'ధరలు',pr_basic:'బేసిక్',pr_pro:'ప్రో',pr_per:'నెలకు',pr_btn:'ఎంచుకోండి',ft_text:'అన్ని హక్కులూ రక్షితం.'}
+};
+var LMAP={english:['en','English'],hindi:['hi','हिन्दी'],telugu:['te','తెలుగు'],tamil:['ta','தமிழ்'],kannada:['kn','ಕನ್ನಡ'],malayalam:['ml','മലയാളം'],bengali:['bn','বাংলা'],marathi:['mr','मराठी'],sanskrit:['sa','संस्कृतम्']};
+function parseLangs(){
+  var out=[],seen={};
+  $('#cmai-langs').value.toLowerCase().split(/[,;\/]+/).forEach(function(x){
+    var k=x.trim(),m=LMAP[k];
+    if(m&&!seen[m[0]]){seen[m[0]]=1;out.push({c:m[0],n:m[1]});if(!OD[m[0]]){log('No built-in text for '+k+': English text will show. Use an AI key for full translation.','warn');}}
+  });
+  return out.length?out:[{c:'en',n:'English'}];
+}
+/* Runs inside the generated page (serialised with toString, so it must stay self-contained) */
+function cmxRuntime(D,L,def,setLang){
+  var sel=document.getElementById('cmx-lang');
+  function t(k,l){return (D[l]&&D[l][k])||(D.en&&D.en[k])||k;}
+  function apply(l){
+    if(setLang){document.documentElement.setAttribute('lang',l);}
+    [].forEach.call(document.querySelectorAll('[data-cmx-i18n]'),function(e){e.textContent=t(e.getAttribute('data-cmx-i18n'),l);});
+    [].forEach.call(document.querySelectorAll('[data-cmx-ph]'),function(e){e.setAttribute('placeholder',t(e.getAttribute('data-cmx-ph'),l));});
+    window.cmxLang=l;
+  }
+  if(sel){
+    L.forEach(function(x){var o=document.createElement('option');o.value=x.c;o.textContent=x.n;sel.appendChild(o);});
+    sel.value=def;sel.addEventListener('change',function(){apply(sel.value);});
+  }
+  apply(def);
+  [].forEach.call(document.querySelectorAll('form[data-cmx-form]'),function(f){
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var kind=f.getAttribute('data-cmx-form'),ok=true,m=f.querySelector('.cmx-msg');
+      [].forEach.call(f.querySelectorAll('[required]'),function(i){
+        if(!i.value.trim()){ok=false;}
+        if(i.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)){ok=false;}
+      });
+      var map=ok?{contact:'ct_ok',login:'lg_ok',checkout:'co_ok'}:{contact:'ct_err',login:'lg_err',checkout:'co_err'};
+      m.setAttribute('data-cmx-i18n',map[kind]);m.textContent=t(map[kind],window.cmxLang);m.className='cmx-msg '+(ok?'cmx-ok':'cmx-bad');
+    });
+  });
+}
+var CMX_CSS=':root{--cmx-bg:#fff;--cmx-fg:#1c1c1c;--cmx-ac:#7a1f2b;--cmx-mut:#f6f1ea;--cmx-bd:#d9cfc0}'+
+'@media(prefers-color-scheme:dark){:root{--cmx-bg:#171012;--cmx-fg:#efe6dc;--cmx-mut:#241a1d;--cmx-bd:#3a2a2e}}'+
+'.cmx-nav,.cmx-sec,.cmx-hero,.cmx-foot{box-sizing:border-box;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;background:var(--cmx-bg);color:var(--cmx-fg)}'+
+'.cmx-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--cmx-bd);position:sticky;top:0;z-index:50}'+
+'.cmx-nav nav{display:flex;gap:14px;flex:1;flex-wrap:wrap}.cmx-nav a{color:var(--cmx-ac);text-decoration:none;font-weight:600}'+
+'.cmx-hero{text-align:center;padding:64px 16px;background:var(--cmx-mut)}.cmx-hero h1{margin:0 0 8px;font-size:clamp(28px,6vw,46px)}'+
+'.cmx-sec{max-width:960px;margin:0 auto;padding:32px 16px}.cmx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}'+
+'.cmx-card,.cmx-plan{border:1px solid var(--cmx-bd);border-radius:10px;padding:16px;background:var(--cmx-mut)}'+
+'.cmx-btn{display:inline-block;background:var(--cmx-ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 15px system-ui,Arial,sans-serif;cursor:pointer;text-decoration:none}'+
+'.cmx-sec form{display:grid;gap:12px;max-width:480px}.cmx-sec label{display:grid;gap:4px;font-weight:600}'+
+'.cmx-sec input,.cmx-sec textarea,.cmx-sec select,.cmx-nav select{font:inherit;padding:8px 10px;border:1px solid var(--cmx-bd);border-radius:6px;background:var(--cmx-bg);color:var(--cmx-fg);max-width:100%}'+
+'.cmx-msg{min-height:1.4em;margin:0}.cmx-ok{color:#1b7f3b}.cmx-bad{color:#b3261e}'+
+'.cmx-gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cmx-gal figure{margin:0}.cmx-gal svg{width:100%;height:auto;border-radius:8px}'+
+'.cmx-foot{text-align:center;padding:20px 16px;border-top:1px solid var(--cmx-bd);font-size:14px}'+
+'.cmx-langfloat{position:fixed;top:8px;right:8px;z-index:2147482000;padding:4px 8px}'+
+'.cmx-sec details{border:1px solid var(--cmx-bd);border-radius:8px;padding:10px 14px;margin:8px 0}';
+function cx(k){return '<span data-cmx-i18n="'+k+'"></span>';}
+function cfld(k,name,type){return '<label>'+cx(k)+'<input name="'+name+'" type="'+type+'" required data-cmx-ph="'+k+'"></label>';}
+var CMX_PARTS={
+nav:function(T){return '<header class="cmx-nav"><strong>'+T+'</strong><nav><a href="#cmx-home">'+cx('nav_home')+'</a><a href="#cmx-features">'+cx('nav_features')+'</a><a href="#cmx-contact">'+cx('nav_contact')+'</a></nav><select id="cmx-lang" aria-label="Language"></select></header>\n';},
+hero:function(T){return '<section class="cmx-hero" id="cmx-home"><h1 data-cmx-i18n="hero_h"></h1><p data-cmx-i18n="hero_p"></p><a class="cmx-btn" href="#cmx-contact" data-cmx-i18n="hero_btn"></a></section>\n';},
+cards:function(){return '<section class="cmx-sec" id="cmx-features"><h2 data-cmx-i18n="feat_h"></h2><div class="cmx-grid"><article class="cmx-card"><h3 data-cmx-i18n="card1_t"></h3><p data-cmx-i18n="card1_p"></p></article><article class="cmx-card"><h3 data-cmx-i18n="card2_t"></h3><p data-cmx-i18n="card2_p"></p></article><article class="cmx-card"><h3 data-cmx-i18n="card3_t"></h3><p data-cmx-i18n="card3_p"></p></article></div></section>\n';},
+gallery:function(){var f='',i;for(i=1;i<=6;i++){f+='<figure><svg viewBox="0 0 160 100" role="img" aria-label="Photo '+i+'"><rect width="160" height="100" fill="#d9b95a" opacity=".35"/><circle cx="'+(30+i*18)+'" cy="50" r="22" fill="#7a1f2b" opacity=".5"/></svg><figcaption>'+cx('gl_cap')+' '+i+'</figcaption></figure>';}return '<section class="cmx-sec" id="cmx-gallery"><h2 data-cmx-i18n="gl_h"></h2><div class="cmx-gal">'+f+'</div></section>\n';},
+pricing:function(){function plan(n){return '<div class="cmx-plan"><h3>'+cx(n)+'</h3><p><strong>'+(n==='pr_basic'?'299':'799')+'</strong> '+cx('pr_per')+'</p><a class="cmx-btn" href="#cmx-contact" data-cmx-i18n="pr_btn"></a></div>';}return '<section class="cmx-sec" id="cmx-pricing"><h2 data-cmx-i18n="pr_h"></h2><div class="cmx-grid">'+plan('pr_basic')+plan('pr_pro')+'</div></section>\n';},
+faq:function(){return '<section class="cmx-sec" id="cmx-faq"><h2 data-cmx-i18n="fq_h"></h2><details><summary data-cmx-i18n="fq1_q"></summary><p data-cmx-i18n="fq1_a"></p></details><details><summary data-cmx-i18n="fq2_q"></summary><p data-cmx-i18n="fq2_a"></p></details></section>\n';},
+login:function(){return '<section class="cmx-sec" id="cmx-login"><h2 data-cmx-i18n="lg_h"></h2><form data-cmx-form="login" novalidate>'+cfld('lg_user','user','text')+cfld('lg_pass','pass','password')+'<button type="submit" class="cmx-btn" data-cmx-i18n="lg_btn"></button><p class="cmx-msg" role="status"></p></form></section>\n';},
+checkout:function(){return '<section class="cmx-sec" id="cmx-checkout"><h2 data-cmx-i18n="co_h"></h2><form data-cmx-form="checkout" novalidate>'+cfld('co_name','name','text')+'<label>'+cx('co_addr')+'<textarea name="addr" rows="3" required data-cmx-ph="co_addr"></textarea></label><label>'+cx('co_pay')+'<select name="pay"><option data-cmx-i18n="co_cod"></option><option data-cmx-i18n="co_upi"></option><option data-cmx-i18n="co_card"></option></select></label><p>'+cx('co_total')+': <strong>0.00</strong></p><button type="submit" class="cmx-btn" data-cmx-i18n="co_btn"></button><p class="cmx-msg" role="status"></p></form></section>\n';},
+contact:function(){return '<section class="cmx-sec" id="cmx-contact"><h2 data-cmx-i18n="ct_h"></h2><form data-cmx-form="contact" novalidate>'+cfld('ct_name','name','text')+cfld('ct_email','email','email')+'<label>'+cx('ct_msg')+'<textarea name="msg" rows="4" required data-cmx-ph="ct_msg"></textarea></label><button type="submit" class="cmx-btn" data-cmx-i18n="ct_send"></button><p class="cmx-msg" role="status"></p></form></section>\n';},
+footer:function(T){return '<footer class="cmx-foot">&copy; '+new Date().getFullYear()+' '+T+'. '+cx('ft_text')+'</footer>\n';}
+};
+var DETECT={nav:/\b(nav|navigation|menu|header)\b/i,hero:/\b(hero|banner|landing|home ?page|welcome)\b/i,cards:/\b(cards?|features?|services?)\b/i,gallery:/\b(gallery|photos?|images?|portfolio)\b/i,pricing:/\b(pricing|plans?|price)\b/i,faq:/\b(faq|questions?)\b/i,login:/\b(login|log in|sign ?in|sign ?up|register)\b/i,checkout:/\b(checkout|payment|order|cart)\b/i,contact:/\b(contact|enquiry|inquiry|feedback)\b/i,footer:/\bfooter\b/i};
+function offlineBuild(asSnippet){
+  var req=$('#cmai-req').value,langs=parseLangs(),want={},top='',end='',def=langs[0].c;
+  var title=esc((req.split(/[.\n]/)[0]||'').trim().slice(0,50)||'My page');
+  Object.keys(DETECT).forEach(function(k){if(DETECT[k].test(req)){want[k]=1;}});
+  if(!Object.keys(want).length){want={nav:1,hero:1,cards:1,contact:1,footer:1};}
+  if(!asSnippet){want.nav=1;want.footer=1;}
+  ['nav','hero','cards','gallery','pricing','faq','login','checkout','contact','footer'].forEach(function(k){
+    if(want[k]){var h=CMX_PARTS[k](title);if(k==='nav'){top+=h;}else{end+=h;}}
+  });
+  if(asSnippet&&!want.nav&&langs.length>1){top+='<select id="cmx-lang" class="cmx-langfloat" aria-label="Language"></select>\n';}
+  var D={en:OD.en};langs.forEach(function(l){D[l.c]=OD[l.c]||{};});
+  var js=S1+'('+cmxRuntime.toString()+')('+JSON.stringify(D).replace(/<\//g,'<\\/')+','+JSON.stringify(langs)+','+JSON.stringify(def)+','+(!asSnippet)+');'+S2;
+  var css=CMX_CSS+(asSnippet?'':'body{margin:0;background:var(--cmx-bg)}');
+  var patches=[{op:'head_end',selector:'',html:'<style>'+css+'</style>'}];
+  if(top){patches.push({op:'body_start',selector:'',html:top});}
+  patches.push({op:'body_end',selector:'',html:end+js});
+  var html='<!DOCTYPE html>\n<html lang="'+def+'">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+title+'</title>\n<style>'+css+'</style>\n</head>\n<body>\n'+top+end+js+'\n</body>\n</html>';
+  return {html:html,patches:patches};
+}
+
+/* ---------- Main loop ---------- */
+var st={html:'',patches:null,busy:false};
+function log(msg,cls){var d=document.createElement('div');d.className=cls||'info';d.textContent=msg;var b=$('#cmai-log');b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function showReport(a,fixes){
+  var h='<h3 style="color:#f3d98b;margin:0 0 6px">'+(a.errors.length?'Errors ('+a.errors.length+')':'No errors found')+'</h3>';
+  h+='<ul>'+(a.errors.length?a.errors.map(function(e){return '<li class="e">'+esc(e)+'</li>';}).join(''):'<li class="g">Zero errors after the final test.</li>')+'</ul>';
+  h+='<h3 style="color:#f3d98b;margin:0 0 6px">Warnings ('+a.warns.length+')</h3><ul>'+a.warns.map(function(e){return '<li class="w">'+esc(e)+'</li>';}).join('')+'</ul>';
+  if(fixes.length){h+='<h3 style="color:#f3d98b;margin:0 0 6px">Fixes applied</h3><ul>'+fixes.map(function(e){return '<li class="g">'+esc(e)+'</li>';}).join('')+'</ul>';}
+  $('#cmai-rep').innerHTML=h;
+}
+function finish(html,a,fixes){
+  st.html=html;$('#cmai-out').value=html;showReport(a,fixes);
+  log(a.errors.length?('Finished with '+a.errors.length+' error(s) remaining.'):'Finished: zero errors. Code is on the Code tab.',a.errors.length?'bad':'ok');
+}
+async function run(){
+  if(st.busy){return;}
+  var mode=$('#cmai-mode').value,prov=$('#cmai-prov').value,key=$('#cmai-key').value.trim(),src=$('#cmai-html').value;
+  var max=Math.min(5,Math.max(1,parseInt($('#cmai-max').value,10)||3)),useAI=prov!=='none'&&!!key,fixes=[],cur=src,a,n=0;
+  $('#cmai-log').innerHTML='';st.patches=null;
+  if(mode==='repair'&&!src.trim()){log('Paste the existing HTML first.','bad');return;}
+  if($('#cmai-rem').checked){try{sessionStorage.setItem('cmai_key',key);}catch(e){}}
+  st.busy=true;$('#cmai-run').disabled=true;
+  try{
+    if(!useAI){log('No API key: using the built-in templates and rules.','info');}
+    if(mode==='generate'){
+      if(useAI){log('Asking '+prov+' to generate the page…');cur=unfence(await callAI(sysPrompt('generate'),userPrompt('generate','',null,1)));fixes.push('Generated by AI');}
+      else{cur=offlineBuild(false).html;fixes.push('Built from the offline templates');log('Built the page from templates.','ok');}
+    }else if(mode==='snippet'){
+      if(!src.trim()){src=SKELETON;cur=src;}
+      if(useAI){log('Asking '+prov+' for injectable patches…');st.patches=parsePatches(await callAI(sysPrompt('snippet'),userPrompt('snippet',src,null,1)));fixes.push('Injected '+st.patches.length+' AI patch(es)');}
+      else{st.patches=offlineBuild(true).patches;fixes.push('Injected '+st.patches.length+' template patch(es)');log('Built the snippet from templates.','ok');}
+      cur=applyPatches(src,st.patches,log);
+    }
+    log('Testing in sandbox…');a=await audit(cur);
+    log('Baseline: '+a.errors.length+' error(s), '+a.warns.length+' warning(s).',a.errors.length?'warn':'ok');
+    while(a.errors.length||a.warns.length){
+      var rf=ruleFix(cur,a);
+      if(rf.log.length){cur=rf.html;rf.log.forEach(function(x){fixes.push(x);log('Rule fix: '+x,'ok');});a=await audit(cur);log('After rules: '+a.errors.length+' error(s), '+a.warns.length+' warning(s).',a.errors.length?'warn':'ok');}
+      if(!a.errors.length){break;}
+      if(!useAI){log('Remaining errors need an AI key or a manual fix (e.g. script errors in your own code).','warn');break;}
+      if(n>=max){log('Reached the '+max+'-attempt limit.','warn');break;}
+      n++;log('AI repair attempt '+n+' of '+max+'…');
+      var mode2=mode==='snippet'?'repair':mode==='generate'?'repair':mode;
+      cur=unfence(await callAI(sysPrompt(mode2),userPrompt(mode2,cur,a,n)));st.patches=null;
+      fixes.push('AI repair attempt '+n);a=await audit(cur);
+      log('After attempt '+n+': '+a.errors.length+' error(s).',a.errors.length?'warn':'ok');
+    }
+    finish(cur,a,fixes);
+    $$('.cmai-tab').forEach(function(t){t.classList.toggle('cmai-on',t.getAttribute('data-t')==='pv');});
+    $$('.cmai-pane').forEach(function(p){p.classList.toggle('cmai-on',p.id==='cmai-pv');});
+  }catch(e){
+    var msg=String(e&&e.message||e);
+    log('Error: '+msg+(/Failed to fetch|NetworkError/i.test(msg)?' (the provider may be blocked by this site\'s security policy or network)':''),'bad');
+  }finally{st.busy=false;$('#cmai-run').disabled=false;}
+}
+
+/* ---------- Output helpers ---------- */
+function copy(t,btn){
+  function ok(){var o=btn.textContent;btn.textContent='✓';setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){legacy();});}else{legacy();}
+  function legacy(){var x=$('#cmai-out');x.removeAttribute('readonly');x.value=t;x.select();try{document.execCommand('copy');ok();}catch(e){}x.setAttribute('readonly','');x.value=st.html;}
+}
+function snippetOf(html){
+  if(st.patches){
+    var ord=['head_end','body_start','body_end'],simple=[],rest=[];
+    ord.forEach(function(k){st.patches.forEach(function(p){if(p.op===k){simple.push(p.html);}});});
+    st.patches.forEach(function(p){if(ord.indexOf(p.op)<0){rest.push('<!-- '+p.op+' '+(p.selector||'')+' -->\n'+p.html);}});
+    return '<!-- AI Studio snippet: paste before </body> in index.html -->\n'+simple.join('\n')+(rest.length?'\n\n<!-- The blocks below target specific elements: apply each where shown -->\n'+rest.join('\n\n'):'');
+  }
+  var d=new DOMParser().parseFromString(html,'text/html');
+  var head=$$('style,link[rel="stylesheet"]',d.head).map(function(x){return x.outerHTML;}).join('\n');
+  var hs=$$('script',d.head).map(function(x){return x.outerHTML;}).join('\n');
+  return '<!-- AI Studio snippet: paste before </body> in index.html -->\n'+head+'\n'+d.body.innerHTML+'\n'+hs;
+}
+
+/* ---------- Events ---------- */
+var SAMPLE='<html><body><h1>Demo page</h1><div class="card"><img src="missing-photo.jpg"><p>Hello world</p><a href="https://example.com" target="_blank">Example</a>'+S1+'undefinedFunction();'+S2+'</body></html>';
+fab.addEventListener('click',function(){root.classList.add('cmai-open');applyUI(curLang());store('cmai_seen',VERSION);fab.classList.remove('cmai-hasnew');});
+$('#cmai-close').addEventListener('click',function(){root.classList.remove('cmai-open');});
+$('#cmai-uilang').addEventListener('change',function(e){setLang(e.target.value);});
+$('#cmai-vlang').addEventListener('change',function(e){setLang(e.target.value);});
+$('#cmai-vopen').addEventListener('click',function(){voiceOpen();renderScript();});
+$('#cmai-vx').addEventListener('click',function(){voiceStop();voice.open=false;vbox.classList.remove('cmai-open');});
+$('#cmai-vplay').addEventListener('click',function(){voiceStart(false);});
+$('#cmai-vstop').addEventListener('click',function(){voiceStop();});
+$('#cmai-vpause').addEventListener('click',function(){if(!window.speechSynthesis){return;}if(speechSynthesis.paused){speechSynthesis.resume();}else{speechSynthesis.pause();}});
+$('#cmai-run').addEventListener('click',run);
+$('#cmai-sample').addEventListener('click',function(){$('#cmai-html').value=SAMPLE;$('#cmai-mode').value='repair';log('Loaded a broken sample. Run it in Repair mode.','info');});
+$('#cmai-openf').addEventListener('click',function(){$('#cmai-file').click();});
+$('#cmai-file').addEventListener('change',function(e){var f=e.target.files[0];if(!f){return;}var r=new FileReader();r.onload=function(){$('#cmai-html').value=String(r.result);};r.readAsText(f);});
+$('#cmai-prov').addEventListener('change',function(e){var v=e.target.value;if(v==='gemini'){$('#cmai-model').value='gemini-2.5-flash';}else if(v==='anthropic'){$('#cmai-model').value='claude-sonnet-5-5';}});
+$$('.cmai-tab').forEach(function(t){t.addEventListener('click',function(){var id=t.getAttribute('data-t');$$('.cmai-tab').forEach(function(x){x.classList.toggle('cmai-on',x===t);});$$('.cmai-pane').forEach(function(p){p.classList.toggle('cmai-on',p.id==='cmai-'+id);});});});
+$('#cmai-cp').addEventListener('click',function(){copy(st.html,this);});
+$('#cmai-cs').addEventListener('click',function(){copy(snippetOf(st.html),this);});
+$('#cmai-dl').addEventListener('click',function(){var u=URL.createObjectURL(new Blob([st.html],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download='ai-studio-output.html';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);});
+$('#cmai-vrate').addEventListener('change',function(){if(voice.playing){voiceStart(false);}});
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=function(){};}
+try{var sk=sessionStorage.getItem('cmai_key');if(sk){$('#cmai-key').value=sk;$('#cmai-rem').checked=true;}}catch(e){}
+
+/* ---------- Auto-update: the vault's existing voice guide also narrates this enhancement ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button,a,[role="button"]');
+  if(!b||b.closest('#cmai-root,#cmai-voice,#cmai-fab')){return;}
+  var tx=(b.textContent||'').trim();
+  if(/play voice guide/i.test(tx)){setTimeout(function(){voiceStart(true);},0);}
+  else if(/^stop$/i.test(tx)){voiceStop(true);}
+},false);
+if(store('cmai_seen')!==VERSION){fab.classList.add('cmai-hasnew');}
+applyUI(curLang());
+})();
+</script>
 </body>
 </html>
